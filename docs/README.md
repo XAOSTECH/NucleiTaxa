@@ -1,5 +1,11 @@
 # NucleiTaxa: Bash-Native Amplicon Pipeline
 
+<p align="center">
+  <a href="https://github.com/XAOSTECH/NucleiTaxa"><img alt="GitHub repo" src="https://img.shields.io/badge/GitHub-XAOSTECH%2FNucleiTaxa-181717?style=for-the-badge&logo=github"></a>
+  <a href="https://github.com/XAOSTECH/NucleiTaxa/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/XAOSTECH/NucleiTaxa?style=for-the-badge&logo=semantic-release&color=blue"></a>
+  <a href="https://github.com/XAOSTECH/NucleiTaxa/blob/main/LICENSE"><img alt="Licence" src="https://img.shields.io/badge/licence-GPL--3.0-green?style=for-the-badge"></a>
+</p>
+
 **(Not yet) Production-ready 16S/18S/ITS amplicon analysis** with 2025 bioinformatics best practices. Zero pip/conda dependencies. Pure bash orchestration with real-time analytics.
 
 ![Status](https://img.shields.io/badge/status-experimental-orange) ![License](https://img.shields.io/badge/license-GPL3-blue) ![Language](https://img.shields.io/badge/language-bash-green) ![GPU](https://img.shields.io/badge/GPU-CUDA%20Optional-green)
