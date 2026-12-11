@@ -279,6 +279,36 @@ test_analytics() {
         test_fail "Analytics server source missing"
         return 1
     fi
+
+    if command -v g++ >/dev/null 2>&1 && command -v timeout >/dev/null 2>&1; then
+        local analytics_binary="$TEST_OUTPUT/nucleitaxa-server-test"
+        g++ -std=c++17 -pthread -o "$analytics_binary" \
+            "$TEST_DIR/analytics/server/nucleitaxa-server.cpp"
+
+        local safe_output="$TEST_OUTPUT/analytics-safe"
+        mkdir -p "$safe_output"
+        timeout 1s "$analytics_binary" --port 18999 --output "$safe_output" >/dev/null 2>&1
+        local safe_status=$?
+        if [[ $safe_status -eq 0 || $safe_status -eq 124 || $safe_status -eq 143 ]]; then
+            test_pass "Analytics server accepts a safe output directory"
+        else
+            test_fail "Analytics server rejected a safe output directory"
+        fi
+
+        local malicious_output
+        malicious_output=$(timeout 1s "$analytics_binary" --port 18999 \
+            --output "$TEST_OUTPUT/../../../../etc" 2>&1 || true)
+        if [[ "$malicious_output" == *"Invalid or unsafe output directory"* ]]; then
+            test_pass "Analytics server rejects path traversal"
+        else
+            test_fail "Analytics server accepted an unsafe output directory"
+        fi
+
+        rm -f "$analytics_binary"
+        rm -rf "$safe_output"
+    else
+        test_info "g++ or timeout unavailable; skipping analytics server executable checks"
+    fi
     
     # Check if frontend assets exist
     if [[ -f "$TEST_DIR/analytics/web/app.js" ]] && \
