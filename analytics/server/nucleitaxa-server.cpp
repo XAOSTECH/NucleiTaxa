@@ -303,10 +303,23 @@ int main(int argc, char *argv[]) {
     // Parse arguments
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
-        if ((arg == "--port" || arg == "-p") && i + 1 < argc) {
-            port = std::stoi(argv[++i]);
-        } else if ((arg == "--output" || arg == "-o") && i + 1 < argc) {
-            std::string requested = argv[++i];
+        if (arg == "--port" || arg == "-p") {
+            if (i + 1 >= argc) {
+                std::cerr << "[Error] Missing value for " << arg << std::endl;
+                return 1;
+            }
+            try {
+                port = std::stoi(argv[i + 1]);
+            } catch (...) {
+                std::cerr << "[Error] Invalid port: " << argv[i + 1] << std::endl;
+                return 1;
+            }
+        } else if (arg == "--output" || arg == "-o") {
+            if (i + 1 >= argc) {
+                std::cerr << "[Error] Missing value for " << arg << std::endl;
+                return 1;
+            }
+            std::string requested = argv[i + 1];
             auto resolved_output = resolve_output_directory(requested);
             if (!resolved_output) {
                 std::cerr << "[Error] Invalid or unsafe output directory: " << requested << std::endl;
