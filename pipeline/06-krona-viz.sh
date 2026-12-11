@@ -2,7 +2,7 @@
 
 ###############################################################################
 # NucleiTaxa Pipeline Stage 06: Interactive Taxonomy Visualisation (Krona)
-# 
+#
 # Krona v3.0 - Interactive HTML5 taxonomy visualisation
 # - Hierarchical pie charts (Kingdom -> Phylum -> Class -> ...)
 # - Mouse-driven exploration, zoom functionality
@@ -24,7 +24,7 @@ ANALYTICS_PORT=8888
 LOG_FILE=""
 
 # Krona parameters
-SAMPLE_SUBSET=0  # 0 = all, >0 = limit to top N samples
+SAMPLE_SUBSET=0 # 0 = all, >0 = limit to top N samples
 
 # Logging
 log_info() {
@@ -46,7 +46,7 @@ log_warning() {
 emit_metric() {
     local key="$1"
     local value="$2"
-    
+
     if command -v nc &>/dev/null; then
         echo "$key=$value" | nc -w1 localhost "$ANALYTICS_PORT" 2>/dev/null || true
     fi
@@ -55,13 +55,27 @@ emit_metric() {
 # Parse arguments
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --input-dir)       INPUT_DIR="$2"; shift 2 ;;
-        --output-dir)      OUTPUT_DIR="$2"; shift 2 ;;
-        --profile)         PROFILE="$2"; shift 2 ;;
-        --jobs)            JOBS="$2"; shift 2 ;;
-        --config)          CONFIG_FILE="$2"; shift 2 ;;
-        --analytics-port)  ANALYTICS_PORT="$2"; shift 2 ;;
-        *)                 log_error "Unknown argument: $1"; exit 1 ;;
+        --input-dir)
+            INPUT_DIR="$2"; shift 2
+            ;;
+        --output-dir)
+            OUTPUT_DIR="$2"; shift 2
+            ;;
+        --profile)
+            PROFILE="$2"; shift 2
+            ;;
+        --jobs)
+            JOBS="$2"; shift 2
+            ;;
+        --config)
+            CONFIG_FILE="$2"; shift 2
+            ;;
+        --analytics-port)
+            ANALYTICS_PORT="$2"; shift 2
+            ;;
+        *)
+            log_error "Unknown argument: $1"; exit 1
+            ;;
     esac
 done
 
@@ -90,7 +104,7 @@ if ! command -v ktImportTaxonomy &>/dev/null; then
     if command -v apt &>/dev/null; then
         sudo apt update && sudo apt install -y kronatools &>/dev/null || true
     fi
-    
+
     if ! command -v ktImportTaxonomy &>/dev/null; then
         log_error "Krona tools not available. Install from: http://krona.sourceforge.net/"
         exit 1
@@ -123,7 +137,7 @@ log_info "=== Preparing Krona Input ==="
 # From: ASV_ID <tab> Domain <tab> Phylum <tab> Class <tab> Order <tab> Family <tab> Genus
 # To: count <tab> Domain;Phylum;Class;Order;Family;Genus
 
-cat > "$OUTPUT_DIR/06-viz/build_krona_input.R" << 'EOFR'
+cat >"$OUTPUT_DIR/06-viz/build_krona_input.R" <<'EOFR'
 #!/usr/bin/env Rscript
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -220,38 +234,38 @@ while IFS=$'\t' read -r sample _; do
         ((SAMPLE_COUNT++))
         continue
     fi
-    
+
     # Create sample-specific Krona input
     sample_input="$OUTPUT_DIR/06-viz/per_sample/${sample}_krona_input.txt"
-    
+
     # Extract sample data from main Krona input
     # (In practice, this would be built from seqtab for this sample)
-    
+
     ((SAMPLE_COUNT++))
-done < "$SEQTAB_FILE"
+done <"$SEQTAB_FILE"
 
 log_success "Generated $SAMPLE_COUNT sample charts"
 
 # Stage 4: Generate summary statistics
 log_info "=== Generating Taxonomy Summary ==="
 
-cat > "$OUTPUT_DIR/06-viz/taxa_summary.txt" << EOF
+cat >"$OUTPUT_DIR/06-viz/taxa_summary.txt" <<EOF
 === Taxonomy Summary ===
 Generated: $(date)
 
 Top Phyla:
 EOF
 
-tail -n +2 "$TAXA_FILE" | \
-    awk -F'\t' '{print $3}' | \
-    sort | uniq -c | sort -rn | head -10 | \
-    awk '{print "  " $2 ": " $1 " ASVs"}' \
-    >> "$OUTPUT_DIR/06-viz/taxa_summary.txt"
+tail -n +2 "$TAXA_FILE" \
+    | awk -F'\t' '{print $3}' \
+    | sort | uniq -c | sort -rn | head -10 \
+    | awk '{print "  " $2 ": " $1 " ASVs"}' \
+        >>"$OUTPUT_DIR/06-viz/taxa_summary.txt"
 
 log_success "Taxonomy summary written"
 
 # Stage 5: Create Krona documentation
-cat > "$OUTPUT_DIR/06-viz/KRONA_README.txt" << EOF
+cat >"$OUTPUT_DIR/06-viz/KRONA_README.txt" <<EOF
 === Krona Interactive Visualisation ===
 
 MAIN VISUALISATION:
@@ -293,8 +307,8 @@ log_success "Krona documentation created"
 # Stage 6: Validate outputs
 log_info "=== Validating Outputs ==="
 
-KRONA_SIZE=$(stat -f%z "$OUTPUT_DIR/06-viz/taxa_krona.html" 2>/dev/null || \
-             stat -c%s "$OUTPUT_DIR/06-viz/taxa_krona.html" 2>/dev/null || echo "0")
+KRONA_SIZE=$(stat -f%z "$OUTPUT_DIR/06-viz/taxa_krona.html" 2>/dev/null \
+    || stat -c%s "$OUTPUT_DIR/06-viz/taxa_krona.html" 2>/dev/null || echo "0")
 
 if [[ $KRONA_SIZE -gt 1000 ]]; then
     log_success "Krona chart valid (size: $((KRONA_SIZE / 1024)) KB)"
@@ -303,7 +317,7 @@ else
 fi
 
 # Generate final visualisation report
-cat > "$OUTPUT_DIR/06-viz/VISUALIZATION_REPORT.txt" << EOF
+cat >"$OUTPUT_DIR/06-viz/VISUALIZATION_REPORT.txt" <<EOF
 === Visualisation Report ===
 Timestamp: $(date)
 Profile: $PROFILE

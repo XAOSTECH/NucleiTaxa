@@ -2,7 +2,7 @@
 
 ###############################################################################
 # NucleiTaxa Pipeline Stage 01: Preprocess
-# 
+#
 # Quality control, adapter trimming, and initial read filtering
 # Uses BBTools (fast k-mer matching) + Cutadapt (precision trimming)
 #
@@ -51,7 +51,7 @@ log_error() {
 emit_metric() {
     local key="$1"
     local value="$2"
-    
+
     if command -v nc &>/dev/null; then
         # Send as simple key=value to local socket if analytics running
         echo "$key=$value" | nc -w1 localhost "$ANALYTICS_PORT" 2>/dev/null || true
@@ -61,13 +61,27 @@ emit_metric() {
 # Parse arguments
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --input-dir)    INPUT_DIR="$2"; shift 2 ;;
-        --output-dir)   OUTPUT_DIR="$2"; shift 2 ;;
-        --profile)      PROFILE="$2"; shift 2 ;;
-        --jobs)         JOBS="$2"; shift 2 ;;
-        --config)       CONFIG_FILE="$2"; shift 2 ;;
-        --analytics-port) ANALYTICS_PORT="$2"; shift 2 ;;
-        *)              log_error "Unknown argument: $1"; exit 1 ;;
+        --input-dir)
+            INPUT_DIR="$2"; shift 2
+            ;;
+        --output-dir)
+            OUTPUT_DIR="$2"; shift 2
+            ;;
+        --profile)
+            PROFILE="$2"; shift 2
+            ;;
+        --jobs)
+            JOBS="$2"; shift 2
+            ;;
+        --config)
+            CONFIG_FILE="$2"; shift 2
+            ;;
+        --analytics-port)
+            ANALYTICS_PORT="$2"; shift 2
+            ;;
+        *)
+            log_error "Unknown argument: $1"; exit 1
+            ;;
     esac
 done
 
@@ -115,13 +129,13 @@ for r1 in "${FASTQ_R1[@]}"; do
     # Count reads (FASTQ format: 4 lines per read)
     READS=$(zcat "$r1" | wc -l | awk '{print $1 / 4}')
     TOTAL_READS_BEFORE=$((TOTAL_READS_BEFORE + READS))
-    
+
     # Estimate mean length from first 1000 reads
     BP=$(zcat "$r1" | head -4000 | awk 'NR%4==2 {sum+=length($0); count++} END {print sum/count * 1000}' | awk '{printf "%.0f", $0}')
     TOTAL_BP_BEFORE=$((TOTAL_BP_BEFORE + BP))
 done
 
-log_success "Pre-filter stats: $TOTAL_READS_BEFORE reads, ~$((TOTAL_BP_BEFORE/1000000))M bp"
+log_success "Pre-filter stats: $TOTAL_READS_BEFORE reads, ~$((TOTAL_BP_BEFORE / 1000000))M bp"
 emit_metric "reads_before" "$TOTAL_READS_BEFORE"
 
 # BBTools FastqQC for detailed metrics (if available)
@@ -140,7 +154,7 @@ if command -v bbmerge.sh &>/dev/null; then
         r1="${FASTQ_R1[$i]}"
         r2="${FASTQ_R2[$i]}"
         base=$(basename "$r1" _R1.fastq.gz)
-        
+
         bbmerge.sh \
             in1="$r1" \
             in2="$r2" \
@@ -149,7 +163,7 @@ if command -v bbmerge.sh &>/dev/null; then
             vstrict=f \
             threads="$JOBS" \
             2>&1 | tee -a "$LOG_FILE" || true
-        
+
         if [[ -f "$OUTPUT_DIR/01-preprocess/${base}_merged.fastq.gz" ]]; then
             MERGED=$(zcat "$OUTPUT_DIR/01-preprocess/${base}_merged.fastq.gz" | wc -l | awk '{print $1/4}')
             MERGED_COUNT=$((MERGED_COUNT + MERGED))
@@ -161,12 +175,12 @@ fi
 # Cutadapt: Primer removal (if primers specified)
 if [[ -n "$PRIMER_F" ]]; then
     log_info "Removing primers with Cutadapt..."
-    
+
     for i in "${!FASTQ_R1[@]}"; do
         r1="${FASTQ_R1[$i]}"
         r2="${FASTQ_R2[$i]}"
         base=$(basename "$r1" _R1.fastq.gz)
-        
+
         cutadapt \
             -g "^$PRIMER_F" \
             -a "$PRIMER_R\$" \
@@ -179,7 +193,7 @@ if [[ -n "$PRIMER_F" ]]; then
             -p "$OUTPUT_DIR/01-preprocess/${base}_R2_trimmed.fastq.gz" \
             "$r1" "$r2" \
             2>&1 | tee -a "$LOG_FILE"
-        
+
         log_success "Trimmed: $base"
     done
 else
@@ -189,18 +203,18 @@ fi
 # Quality filtering with BBTools (if available)
 if command -v bbduk.sh &>/dev/null; then
     log_info "Quality filtering with BBTools BBDuk..."
-    
+
     for i in "${!FASTQ_R1[@]}"; do
         r1="${FASTQ_R1[$i]}"
         r2="${FASTQ_R2[$i]}"
         base=$(basename "$r1" _R1.fastq.gz)
-        
+
         # Check if already trimmed
         if [[ -f "$OUTPUT_DIR/01-preprocess/${base}_R1_trimmed.fastq.gz" ]]; then
             r1="$OUTPUT_DIR/01-preprocess/${base}_R1_trimmed.fastq.gz"
             r2="$OUTPUT_DIR/01-preprocess/${base}_R2_trimmed.fastq.gz"
         fi
-        
+
         bbduk.sh \
             in1="$r1" \
             in2="$r2" \
@@ -221,26 +235,26 @@ if command -v bbduk.sh &>/dev/null; then
             entropyk=5 \
             threads="$JOBS" \
             2>&1 | tee -a "$LOG_FILE" || true
-        
+
         log_success "Filtered: $base"
     done
 else
     # Fallback: simple quality filtering with seqtk (if available)
     if command -v seqtk &>/dev/null; then
         log_info "Quality filtering with seqtk..."
-        
+
         for i in "${!FASTQ_R1[@]}"; do
             r1="${FASTQ_R1[$i]}"
             base=$(basename "$r1" _R1.fastq.gz)
-            
+
             # Check if already trimmed
             if [[ -f "$OUTPUT_DIR/01-preprocess/${base}_R1_trimmed.fastq.gz" ]]; then
                 r1="$OUTPUT_DIR/01-preprocess/${base}_R1_trimmed.fastq.gz"
             fi
-            
-            seqtk trimfq -q 0.05 -l "$MIN_LENGTH" "$r1" | \
-                gzip > "$OUTPUT_DIR/01-preprocess/${base}_R1_filtered.fastq.gz"
-            
+
+            seqtk trimfq -q 0.05 -l "$MIN_LENGTH" "$r1" \
+                | gzip >"$OUTPUT_DIR/01-preprocess/${base}_R1_filtered.fastq.gz"
+
             log_success "Filtered: $base"
         done
     fi
@@ -269,7 +283,7 @@ emit_metric "reads_after_filter" "$TOTAL_READS_AFTER"
 emit_metric "reads_discarded" "$READS_DISCARDED"
 
 # Generate QC report
-cat > "$OUTPUT_DIR/01-preprocess/QC_REPORT.txt" << EOF
+cat >"$OUTPUT_DIR/01-preprocess/QC_REPORT.txt" <<EOF
 === Quality Control Report ===
 Timestamp: $(date)
 Profile: $PROFILE
