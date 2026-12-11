@@ -14,6 +14,8 @@
 #include <string.h>
 #include <signal.h>
 #include <regex>
+#include <filesystem>
+#include <optional>
 
 /**
  * NucleiTaxa Real-Time Analytics Server
@@ -34,6 +36,64 @@ void signal_handler(int sig) {
     keep_running = 0;
 }
 
+namespace fs = std::filesystem;
+
+bool path_is_within_directory(const fs::path& base, const fs::path& candidate) {
+    auto base_component = base.begin();
+    auto candidate_component = candidate.begin();
+
+    for (; base_component != base.end() && candidate_component != candidate.end();
+         ++base_component, ++candidate_component) {
+        if (*base_component != *candidate_component) return false;
+    }
+
+    return base_component == base.end();
+}
+
+std::optional<fs::path> resolve_output_directory(const std::string& requested) {
+    if (requested.empty() || requested.find('\\') != std::string::npos) {
+        return std::nullopt;
+    }
+
+    fs::path requested_path(requested);
+    for (const fs::path& component : requested_path) {
+        if (component == "..") return std::nullopt;
+    }
+
+    std::error_code ec;
+    fs::path base = fs::canonical(fs::current_path(), ec);
+    if (ec) return std::nullopt;
+
+    fs::path candidate = requested_path.is_absolute()
+        ? requested_path.lexically_normal()
+        : (base / requested_path).lexically_normal();
+    fs::path canonical_candidate = fs::canonical(candidate, ec);
+    if (ec || !fs::is_directory(canonical_candidate, ec) || ec) {
+        return std::nullopt;
+    }
+
+    if (!path_is_within_directory(base, canonical_candidate)) {
+        return std::nullopt;
+    }
+
+    if (canonical_candidate == base) return base;
+
+    fs::recursive_directory_iterator iterator(base, fs::directory_options::none, ec);
+    if (ec) return std::nullopt;
+
+    for (; iterator != fs::recursive_directory_iterator(); iterator.increment(ec)) {
+        ec.clear();
+        if (!iterator->is_directory(ec) || ec) continue;
+
+        fs::path safe_candidate = fs::canonical(iterator->path(), ec);
+        if (!ec && safe_candidate == canonical_candidate) {
+            return safe_candidate;
+        }
+    }
+
+    return std::nullopt;
+}
+
 struct MetricSnapshot {
     long asv_count = 0;
     long chimera_count = 0;
@@ -47,12 +107,12 @@ struct MetricSnapshot {
 class AnalyticsServer {
 private:
     int port;
-    std::string output_dir;
+    fs::path output_dir;
     std::vector<int> client_sockets;
     MetricSnapshot last_snapshot;
     
 public:
-    AnalyticsServer(int p, const std::string& out_dir) 
+    AnalyticsServer(int p, const fs::path& out_dir)
         : port(p), output_dir(out_dir) {
         std::cout << "[Analytics] Initializing server on port " << port << std::endl;
     }
@@ -113,19 +173,19 @@ private:
         snap.elapsed_sec = get_elapsed_time();
         
         // Read ASV table from denoise stage
-        std::string asv_file = output_dir + "/02-denoise/seqtab.txt";
+        fs::path asv_file = output_dir / "02-denoise" / "seqtab.txt";
         snap.asv_count = count_lines(asv_file);
         
         // Read chimera counts
-        std::string chimera_file = output_dir + "/03-chimera/chimera_flagged.txt";
+        fs::path chimera_file = output_dir / "03-chimera" / "chimera_flagged.txt";
         snap.chimera_count = count_lines(chimera_file);
         
         // Read taxonomy distribution
-        std::string taxa_file = output_dir + "/04-taxonomy/taxa_assignments.txt";
+        fs::path taxa_file = output_dir / "04-taxonomy" / "taxa_assignments.txt";
         snap.taxa_dist = parse_taxonomy_distribution(taxa_file);
         
         // Read QC metrics
-        std::string qc_file = output_dir + "/01-qc/quality_stats.txt";
+        fs::path qc_file = output_dir / "01-qc" / "quality_stats.txt";
         snap.mean_quality = extract_float_metric(qc_file, "mean_phred");
         snap.gc_percent = extract_float_metric(qc_file, "gc_content");
         
@@ -135,7 +195,7 @@ private:
         return snap;
     }
     
-    long count_lines(const std::string& filepath) {
+    long count_lines(const fs::path& filepath) {
         std::ifstream file(filepath);
         if (!file.is_open()) return 0;
         
@@ -147,7 +207,7 @@ private:
         return count;
     }
     
-    std::map<std::string, int> parse_taxonomy_distribution(const std::string& filepath) {
+    std::map<std::string, int> parse_taxonomy_distribution(const fs::path& filepath) {
         std::map<std::string, int> dist;
         std::ifstream file(filepath);
         if (!file.is_open()) return dist;
@@ -165,7 +225,7 @@ private:
         return dist;
     }
     
-    float extract_float_metric(const std::string& filepath, const std::string& key) {
+    float extract_float_metric(const fs::path& filepath, const std::string& key) {
         std::ifstream file(filepath);
         if (!file.is_open()) return 0.0f;
         
@@ -186,7 +246,7 @@ private:
     }
     
     float get_elapsed_time() {
-        std::ifstream log("output_dir/nucleitaxa.log");
+        std::ifstream log(output_dir / "nucleitaxa.log");
         // Parse first and last timestamp
         // For simplicity, return 0 if not available
         return 0.0f;
@@ -195,7 +255,7 @@ private:
     int get_active_stage() {
         // Check which stage output directory has most recent files
         for (int i = 6; i >= 1; --i) {
-            std::string stage_dir = output_dir + "/0" + std::to_string(i) + "-*/";
+            fs::path stage_dir = output_dir / ("0" + std::to_string(i) + "-*");
             // Check if directory has files
             // Return most recent stage
         }
@@ -238,7 +298,7 @@ int main(int argc, char *argv[]) {
     signal(SIGTERM, signal_handler);
     
     int port = 8888;
-    std::string output_dir = "./results";
+    fs::path output_dir = "./results";
     
     // Parse arguments
     for (int i = 1; i < argc; ++i) {
@@ -246,12 +306,18 @@ int main(int argc, char *argv[]) {
         if ((arg == "--port" || arg == "-p") && i + 1 < argc) {
             port = std::stoi(argv[++i]);
         } else if ((arg == "--output" || arg == "-o") && i + 1 < argc) {
-            output_dir = argv[++i];
+            std::string requested = argv[++i];
+            auto resolved_output = resolve_output_directory(requested);
+            if (!resolved_output) {
+                std::cerr << "[Error] Invalid or unsafe output directory: " << requested << std::endl;
+                return 1;
+            }
+            output_dir = *resolved_output;
         }
     }
     
     std::cout << "[Analytics] NucleiTaxa Analytics Server v1.0" << std::endl;
-    std::cout << "[Analytics] Output directory: " << output_dir << std::endl;
+    std::cout << "[Analytics] Output directory: " << output_dir.string() << std::endl;
     
     AnalyticsServer server(port, output_dir);
     server.start();
