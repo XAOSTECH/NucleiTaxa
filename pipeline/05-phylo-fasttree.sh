@@ -2,7 +2,7 @@
 
 ###############################################################################
 # NucleiTaxa Pipeline Stage 05: Phylogenetic Tree Construction
-# 
+#
 # FastTree 2 (ultra-fast maximum-likelihood tree inference)
 # - 1000x faster than UPGMA or neighbour-joining
 # - Better accuracy for large alignments (10K+ sequences)
@@ -24,9 +24,9 @@ ANALYTICS_PORT=8888
 LOG_FILE=""
 
 # FastTree parameters
-SEQUENCE_TYPE="DNA"  # DNA, AA (amino acid)
-OUTGROUP=""  # Optional outgroup sequence ID for rooting
-BOOT_REPLICATES=0  # 0 = no bootstrap, >0 = number of replicates
+SEQUENCE_TYPE="DNA" # DNA, AA (amino acid)
+OUTGROUP=""         # Optional outgroup sequence ID for rooting
+BOOT_REPLICATES=0   # 0 = no bootstrap, >0 = number of replicates
 
 # Logging
 log_info() {
@@ -48,7 +48,7 @@ log_warning() {
 emit_metric() {
     local key="$1"
     local value="$2"
-    
+
     if command -v nc &>/dev/null; then
         echo "$key=$value" | nc -w1 localhost "$ANALYTICS_PORT" 2>/dev/null || true
     fi
@@ -57,13 +57,27 @@ emit_metric() {
 # Parse arguments
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --input-dir)       INPUT_DIR="$2"; shift 2 ;;
-        --output-dir)      OUTPUT_DIR="$2"; shift 2 ;;
-        --profile)         PROFILE="$2"; shift 2 ;;
-        --jobs)            JOBS="$2"; shift 2 ;;
-        --config)          CONFIG_FILE="$2"; shift 2 ;;
-        --analytics-port)  ANALYTICS_PORT="$2"; shift 2 ;;
-        *)                 log_error "Unknown argument: $1"; exit 1 ;;
+        --input-dir)
+            INPUT_DIR="$2"; shift 2
+            ;;
+        --output-dir)
+            OUTPUT_DIR="$2"; shift 2
+            ;;
+        --profile)
+            PROFILE="$2"; shift 2
+            ;;
+        --jobs)
+            JOBS="$2"; shift 2
+            ;;
+        --config)
+            CONFIG_FILE="$2"; shift 2
+            ;;
+        --analytics-port)
+            ANALYTICS_PORT="$2"; shift 2
+            ;;
+        *)
+            log_error "Unknown argument: $1"; exit 1
+            ;;
     esac
 done
 
@@ -116,7 +130,7 @@ log_info "=== Sequence Alignment (if needed) ==="
 
 if command -v clustalo &>/dev/null && [[ $SEQ_COUNT -lt 50000 ]]; then
     log_info "Using Clustal Omega for alignment..."
-    
+
     clustalo \
         -i "$ASV_FASTA" \
         -o "$OUTPUT_DIR/05-phylo/asv_aligned.fasta" \
@@ -124,7 +138,7 @@ if command -v clustalo &>/dev/null && [[ $SEQ_COUNT -lt 50000 ]]; then
         --threads="$JOBS" \
         --output-order=input-order \
         2>&1 | tee -a "$LOG_FILE"
-    
+
     ALIGNMENT_INPUT="$OUTPUT_DIR/05-phylo/asv_aligned.fasta"
     log_success "Alignment complete"
 else
@@ -149,7 +163,7 @@ log_info "FastTree options: $FASTTREE_OPTS"
 
 "$FT_CMD" $FASTTREE_OPTS \
     "$ALIGNMENT_INPUT" \
-    > "$OUTPUT_DIR/05-phylo/asv_tree_unrooted.nwk" \
+    >"$OUTPUT_DIR/05-phylo/asv_tree_unrooted.nwk" \
     2>&1 | tee -a "$LOG_FILE"
 
 if [[ ! -f "$OUTPUT_DIR/05-phylo/asv_tree_unrooted.nwk" ]]; then
@@ -165,7 +179,7 @@ log_info "=== Rooting Phylogenetic Tree ==="
 # Use R's ape package to root tree at midpoint
 # Midpoint rooting is unbiased (works when outgroup unknown)
 
-cat > "$OUTPUT_DIR/05-phylo/root_tree.R" << 'EOFR'
+cat >"$OUTPUT_DIR/05-phylo/root_tree.R" <<'EOFR'
 #!/usr/bin/env Rscript
 
 library(ape)
@@ -212,7 +226,7 @@ if command -v Rscript &>/dev/null; then
         "$OUTPUT_DIR/05-phylo" \
         "$OUTGROUP" \
         2>&1 | tee -a "$LOG_FILE" || log_warning "Tree rooting failed (using unrooted)"
-    
+
     if [[ -f "$OUTPUT_DIR/05-phylo/asv_tree_rooted.nwk" ]]; then
         FINAL_TREE="$OUTPUT_DIR/05-phylo/asv_tree_rooted.nwk"
     else
@@ -239,7 +253,7 @@ fi
 # Stage 5: Generate phylogenetic diversity metrics
 log_info "=== Computing Phylogenetic Diversity Metrics ==="
 
-cat > "$OUTPUT_DIR/05-phylo/phylo_metrics.R" << 'EOFR'
+cat >"$OUTPUT_DIR/05-phylo/phylo_metrics.R" <<'EOFR'
 #!/usr/bin/env Rscript
 
 library(ape)
@@ -284,7 +298,7 @@ if command -v Rscript &>/dev/null; then
 fi
 
 # Generate comprehensive report
-cat > "$OUTPUT_DIR/05-phylo/PHYLO_REPORT.txt" << EOF
+cat >"$OUTPUT_DIR/05-phylo/PHYLO_REPORT.txt" <<EOF
 === Phylogenetic Analysis Report ===
 Timestamp: $(date)
 Profile: $PROFILE
