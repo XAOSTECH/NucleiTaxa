@@ -295,6 +295,14 @@ test_analytics() {
             test_fail "Analytics server rejected a safe output directory"
         fi
 
+        local missing_port_output
+        missing_port_output=$(timeout 1s "$analytics_binary" --port 2>&1 || true)
+        if [[ "$missing_port_output" == *"Missing value for --port"* ]]; then
+            test_pass "Analytics server rejects a missing port value"
+        else
+            test_fail "Analytics server did not reject a missing port value"
+        fi
+
         local malicious_output
         malicious_output=$(timeout 1s "$analytics_binary" --port 18999 \
             --output "$TEST_OUTPUT/../../../../etc" 2>&1 || true)
