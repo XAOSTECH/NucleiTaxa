@@ -303,6 +303,14 @@ test_analytics() {
             test_fail "Analytics server did not reject a missing port value"
         fi
 
+        local invalid_port_output
+        invalid_port_output=$(timeout 1s "$analytics_binary" --port 70000 2>&1 || true)
+        if [[ "$invalid_port_output" == *"Invalid port: 70000"* ]]; then
+            test_pass "Analytics server rejects an invalid port value"
+        else
+            test_fail "Analytics server did not reject an invalid port value"
+        fi
+
         local malicious_output
         malicious_output=$(timeout 1s "$analytics_binary" --port 18999 \
             --output "$TEST_OUTPUT/../../../../etc" 2>&1 || true)

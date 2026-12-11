@@ -90,13 +90,6 @@ class AnalyticsDashboard {
 
     updateTaxaPie() {
         const taxa = Object.entries(this.metrics.taxonomy_distribution);
-        
-        const labels = taxa.map(([name]) => {
-            // Truncate long names
-            return name.length > 20 ? name.substring(0, 17) + '...' : name;
-        });
-        
-        const values = taxa.map(([_, count]) => count);
 
         // Filter out zero values
         const filtered = taxa.filter(([_, count]) => count > 0);
