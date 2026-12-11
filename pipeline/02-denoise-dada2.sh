@@ -2,7 +2,7 @@
 
 ###############################################################################
 # NucleiTaxa Pipeline Stage 02: Denoise with DADA2
-# 
+#
 # Amplicon Sequence Variant (ASV) inference using DADA2's error correction
 # DADA2 (2023 best practice for 16S/ITS) outperforms OTU clustering
 #
@@ -49,7 +49,7 @@ log_error() {
 emit_metric() {
     local key="$1"
     local value="$2"
-    
+
     if command -v nc &>/dev/null; then
         echo "$key=$value" | nc -w1 localhost "$ANALYTICS_PORT" 2>/dev/null || true
     fi
@@ -58,13 +58,27 @@ emit_metric() {
 # Parse arguments
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --input-dir)    INPUT_DIR="$2"; shift 2 ;;
-        --output-dir)   OUTPUT_DIR="$2"; shift 2 ;;
-        --profile)      PROFILE="$2"; shift 2 ;;
-        --jobs)         JOBS="$2"; shift 2 ;;
-        --config)       CONFIG_FILE="$2"; shift 2 ;;
-        --analytics-port) ANALYTICS_PORT="$2"; shift 2 ;;
-        *)              log_error "Unknown argument: $1"; exit 1 ;;
+        --input-dir)
+            INPUT_DIR="$2"; shift 2
+            ;;
+        --output-dir)
+            OUTPUT_DIR="$2"; shift 2
+            ;;
+        --profile)
+            PROFILE="$2"; shift 2
+            ;;
+        --jobs)
+            JOBS="$2"; shift 2
+            ;;
+        --config)
+            CONFIG_FILE="$2"; shift 2
+            ;;
+        --analytics-port)
+            ANALYTICS_PORT="$2"; shift 2
+            ;;
+        *)
+            log_error "Unknown argument: $1"; exit 1
+            ;;
     esac
 done
 
@@ -98,7 +112,7 @@ fi
 # Generate R script for DADA2 analysis
 DADA2_SCRIPT="$OUTPUT_DIR/02-denoise/dada2_pipeline.R"
 
-cat > "$DADA2_SCRIPT" << 'EOFR'
+cat >"$DADA2_SCRIPT" <<'EOFR'
 #!/usr/bin/env Rscript
 
 # DADA2 amplicon analysis pipeline
@@ -277,7 +291,7 @@ log_success "DADA2 complete: $ASV_COUNT ASVs inferred"
 emit_metric "asv_count" "$ASV_COUNT"
 
 # Generate report
-cat > "$OUTPUT_DIR/02-denoise/DADA2_REPORT.txt" << EOF
+cat >"$OUTPUT_DIR/02-denoise/DADA2_REPORT.txt" <<EOF
 === DADA2 Denoising Report ===
 Timestamp: $(date)
 Profile: $PROFILE
