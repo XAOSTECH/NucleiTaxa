@@ -2,7 +2,7 @@
 
 ###############################################################################
 # NucleiTaxa Pipeline Stage 03: Chimera Detection
-# 
+#
 # Hybrid approach: DADA2 + VSEARCH UCHIME
 # - DADA2 removes chimeras during denoising (already done in Stage 02)
 # - VSEARCH de novo + reference-based chimera detection (additional QC)
@@ -31,7 +31,7 @@ GPU_DEVICE=0
 # VSEARCH parameters
 MIN_ABUNDANCE=2
 UCHIME_THRESHOLD=0.85
-REF_DB=""  # Optional reference database for reference-based chimera detection
+REF_DB="" # Optional reference database for reference-based chimera detection
 
 # Logging
 log_info() {
@@ -53,7 +53,7 @@ log_warning() {
 emit_metric() {
     local key="$1"
     local value="$2"
-    
+
     if command -v nc &>/dev/null; then
         echo "$key=$value" | nc -w1 localhost "$ANALYTICS_PORT" 2>/dev/null || true
     fi
@@ -62,16 +62,36 @@ emit_metric() {
 # Parse arguments
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --input-dir)       INPUT_DIR="$2"; shift 2 ;;
-        --output-dir)      OUTPUT_DIR="$2"; shift 2 ;;
-        --profile)         PROFILE="$2"; shift 2 ;;
-        --jobs)            JOBS="$2"; shift 2 ;;
-        --config)          CONFIG_FILE="$2"; shift 2 ;;
-        --analytics-port)  ANALYTICS_PORT="$2"; shift 2 ;;
-        --cuda)            USE_CUDA=true; shift ;;
-        --no-cuda)         USE_CUDA=false; shift ;;
-        --gpu-device)      GPU_DEVICE="$2"; shift 2 ;;
-        *)                 log_error "Unknown argument: $1"; exit 1 ;;
+        --input-dir)
+            INPUT_DIR="$2"; shift 2
+            ;;
+        --output-dir)
+            OUTPUT_DIR="$2"; shift 2
+            ;;
+        --profile)
+            PROFILE="$2"; shift 2
+            ;;
+        --jobs)
+            JOBS="$2"; shift 2
+            ;;
+        --config)
+            CONFIG_FILE="$2"; shift 2
+            ;;
+        --analytics-port)
+            ANALYTICS_PORT="$2"; shift 2
+            ;;
+        --cuda)
+            USE_CUDA=true; shift
+            ;;
+        --no-cuda)
+            USE_CUDA=false; shift
+            ;;
+        --gpu-device)
+            GPU_DEVICE="$2"; shift 2
+            ;;
+        *)
+            log_error "Unknown argument: $1"; exit 1
+            ;;
     esac
 done
 
@@ -110,7 +130,7 @@ if [ "$USE_CUDA" = true ]; then
     if vsearch --version 2>&1 | grep -qi "CUDA"; then
         CUDA_FLAG="--cuda"
         log_success "VSEARCH CUDA support detected"
-        
+
         # Verify nvidia-smi is available
         if ! command -v nvidia-smi &>/dev/null; then
             log_warning "nvidia-smi not found, GPU may not be available"
@@ -152,8 +172,8 @@ log_info "Detecting chimeras using UCHIME algorithm..."
 # Start GPU monitoring if CUDA enabled
 if [ ! -z "$CUDA_FLAG" ]; then
     (while true; do
-        nvidia-smi -i "$GPU_DEVICE" --query-gpu=utilization.gpu,memory.used,memory.total --format=csv,noheader | \
-            awk -F, '{printf "[GPU-MON] GPU Util: %s, Memory: %s / %s\n", $1, $2, $3}'
+        nvidia-smi -i "$GPU_DEVICE" --query-gpu=utilization.gpu,memory.used,memory.total --format=csv,noheader \
+            | awk -F, '{printf "[GPU-MON] GPU Util: %s, Memory: %s / %s\n", $1, $2, $3}'
         sleep 2
     done) &
     GPU_MONITOR_PID=$!
@@ -192,7 +212,7 @@ if [[ -n "$REF_DB" ]] && [[ -f "$REF_DB" ]]; then
     log_info "=== Reference-Based Chimera Detection ==="
     log_info "Reference database: $REF_DB"
     [ ! -z "$CUDA_FLAG" ] && log_info "GPU acceleration enabled for this stage"
-    
+
     REF_START=$(date +%s)
     vsearch \
         --uchime_ref "$OUTPUT_DIR/03-chimera/nonchimeras_denovo.fasta" \
@@ -203,13 +223,13 @@ if [[ -n "$REF_DB" ]] && [[ -f "$REF_DB" ]]; then
         --threads "$JOBS" \
         $CUDA_FLAG \
         2>&1 | tee -a "$LOG_FILE"
-    
+
     REF_END=$(date +%s)
     REF_TIME=$((REF_END - REF_START))
-    
+
     REF_CHIMERAS=$(grep -c "Y$" "$OUTPUT_DIR/03-chimera/uchime_reference.txt" || echo "0")
     log_success "Reference-based detection: $REF_CHIMERAS additional chimeras (${REF_TIME}s)"
-    
+
     FINAL_SEQS="$OUTPUT_DIR/03-chimera/nonchimeras_final.fasta"
 else
     log_warning "No reference database specified, skipping reference-based detection"
@@ -228,11 +248,11 @@ CHIM_IDS="$OUTPUT_DIR/03-chimera/chimera_ids.txt"
 cat "$OUTPUT_DIR/03-chimera/chimeras_denovo.fasta" \
     | grep "^>" \
     | sed 's/>//' \
-    > "$CHIM_IDS" || true
+        >"$CHIM_IDS" || true
 
 # Extract non-chimeric sequences using awk
 # Parse FASTA to get sequence identifiers and remove rows corresponding to chimeras
-cat > "$OUTPUT_DIR/03-chimera/filter_chimeras.awk" << 'EOFAWK'
+cat >"$OUTPUT_DIR/03-chimera/filter_chimeras.awk" <<'EOFAWK'
 BEGIN {
     FS = "\t"
 }
@@ -259,7 +279,7 @@ EOFAWK
 awk -f "$OUTPUT_DIR/03-chimera/filter_chimeras.awk" \
     "$CHIM_IDS" \
     "$SEQTAB" \
-    > "$OUTPUT_DIR/03-chimera/seqtab_nochim.txt"
+    >"$OUTPUT_DIR/03-chimera/seqtab_nochim.txt"
 
 log_success "Chimera-filtered ASV table generated"
 
@@ -282,7 +302,7 @@ log_success "  Removed: $ASVS_REMOVED chimeras"
 # Stage 4: Generate per-sample chimera report
 log_info "=== Per-Sample Chimera Statistics ==="
 
-cat > "$OUTPUT_DIR/03-chimera/generate_stats.R" << 'EOFR'
+cat >"$OUTPUT_DIR/03-chimera/generate_stats.R" <<'EOFR'
 #!/usr/bin/env Rscript
 
 seqtab_file <- commandArgs(trailingOnly = TRUE)[1]
@@ -314,7 +334,7 @@ if command -v Rscript &>/dev/null; then
 fi
 
 # Generate comprehensive report
-cat > "$OUTPUT_DIR/03-chimera/CHIMERA_REPORT.txt" << EOF
+cat >"$OUTPUT_DIR/03-chimera/CHIMERA_REPORT.txt" <<EOF
 === Chimera Detection Report ===
 Timestamp: $(date)
 Profile: $PROFILE

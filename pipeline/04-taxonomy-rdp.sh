@@ -2,7 +2,7 @@
 
 ###############################################################################
 # NucleiTaxa Pipeline Stage 04: Taxonomy Assignment
-# 
+#
 # RDP Classifier v2.13+ (Naive Bayes, Bayesian approach)
 # - Probabilistic taxonomy assignment with confidence scores
 # - Updated training data (2024) for improved accuracy
@@ -24,9 +24,9 @@ ANALYTICS_PORT=8888
 LOG_FILE=""
 
 # RDP parameters
-RDP_CONFIDENCE_THRESHOLD=0.5  # Minimum bootstrap confidence to accept assignment
-RDP_MAX_MEMORY=4096  # MB for Java heap
-GENE_TYPE="16srrna"  # Options: 16srrna, fungalits, archaealrrnae
+RDP_CONFIDENCE_THRESHOLD=0.5 # Minimum bootstrap confidence to accept assignment
+RDP_MAX_MEMORY=4096          # MB for Java heap
+GENE_TYPE="16srrna"          # Options: 16srrna, fungalits, archaealrrnae
 
 # Optional: custom training set
 RDP_TRAINING_SET=""
@@ -51,7 +51,7 @@ log_warning() {
 emit_metric() {
     local key="$1"
     local value="$2"
-    
+
     if command -v nc &>/dev/null; then
         echo "$key=$value" | nc -w1 localhost "$ANALYTICS_PORT" 2>/dev/null || true
     fi
@@ -60,13 +60,27 @@ emit_metric() {
 # Parse arguments
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --input-dir)       INPUT_DIR="$2"; shift 2 ;;
-        --output-dir)      OUTPUT_DIR="$2"; shift 2 ;;
-        --profile)         PROFILE="$2"; shift 2 ;;
-        --jobs)            JOBS="$2"; shift 2 ;;
-        --config)          CONFIG_FILE="$2"; shift 2 ;;
-        --analytics-port)  ANALYTICS_PORT="$2"; shift 2 ;;
-        *)                 log_error "Unknown argument: $1"; exit 1 ;;
+        --input-dir)
+            INPUT_DIR="$2"; shift 2
+            ;;
+        --output-dir)
+            OUTPUT_DIR="$2"; shift 2
+            ;;
+        --profile)
+            PROFILE="$2"; shift 2
+            ;;
+        --jobs)
+            JOBS="$2"; shift 2
+            ;;
+        --config)
+            CONFIG_FILE="$2"; shift 2
+            ;;
+        --analytics-port)
+            ANALYTICS_PORT="$2"; shift 2
+            ;;
+        *)
+            log_error "Unknown argument: $1"; exit 1
+            ;;
     esac
 done
 
@@ -165,7 +179,7 @@ log_info "=== Processing RDP Results ==="
 # query	root	rootscore	domain	domainscore	phylum	phylumscore	...
 # Parse to extract domain, phylum, class, order, family, genus at desired confidence
 
-cat > "$OUTPUT_DIR/04-taxonomy/parse_rdp.awk" << 'EOFAWK'
+cat >"$OUTPUT_DIR/04-taxonomy/parse_rdp.awk" <<'EOFAWK'
 BEGIN {
     FS = "\t"
     OFS = "\t"
@@ -221,13 +235,13 @@ EOFAWK
 awk -v confidence="$RDP_CONFIDENCE_THRESHOLD" \
     -f "$OUTPUT_DIR/04-taxonomy/parse_rdp.awk" \
     "$OUTPUT_DIR/04-taxonomy/rdp_assignments.txt" \
-    > "$OUTPUT_DIR/04-taxonomy/taxa_assignments.txt"
+    >"$OUTPUT_DIR/04-taxonomy/taxa_assignments.txt"
 
 log_success "Taxonomy assignments parsed"
 
 # Count low-confidence assignments
 LOW_CONF=$(awk -v conf="$RDP_CONFIDENCE_THRESHOLD" 'NR>1 && $NF < conf {count++} END {print count+0}' \
-           "$OUTPUT_DIR/04-taxonomy/taxa_assignments.txt")
+    "$OUTPUT_DIR/04-taxonomy/taxa_assignments.txt")
 HIGH_CONF=$((SEQ_COUNT - LOW_CONF))
 
 log_success "Assignments at confidence >= $RDP_CONFIDENCE_THRESHOLD: $HIGH_CONF / $SEQ_COUNT"
@@ -235,7 +249,7 @@ log_success "Assignments at confidence >= $RDP_CONFIDENCE_THRESHOLD: $HIGH_CONF 
 # Stage 3: Build taxa abundance table by phylum
 log_info "=== Generating Taxa Abundance Table ==="
 
-cat > "$OUTPUT_DIR/04-taxonomy/taxa_summary.R" << 'EOFR'
+cat >"$OUTPUT_DIR/04-taxonomy/taxa_summary.R" <<'EOFR'
 #!/usr/bin/env Rscript
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -315,7 +329,7 @@ if command -v Rscript &>/dev/null; then
 fi
 
 # Stage 4: Generate taxonomy report
-cat > "$OUTPUT_DIR/04-taxonomy/TAXONOMY_REPORT.txt" << EOF
+cat >"$OUTPUT_DIR/04-taxonomy/TAXONOMY_REPORT.txt" <<EOF
 === Taxonomy Assignment Report ===
 Timestamp: $(date)
 Profile: $PROFILE
