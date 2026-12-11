@@ -309,7 +309,14 @@ int main(int argc, char *argv[]) {
                 return 1;
             }
             try {
-                port = std::stoi(argv[i + 1]);
+                std::string port_value = argv[i + 1];
+                std::size_t parsed_length = 0;
+                int requested_port = std::stoi(port_value, &parsed_length);
+                if (parsed_length != port_value.size() || requested_port < 1 || requested_port > 65535) {
+                    std::cerr << "[Error] Invalid port: " << port_value << std::endl;
+                    return 1;
+                }
+                port = requested_port;
             } catch (...) {
                 std::cerr << "[Error] Invalid port: " << argv[i + 1] << std::endl;
                 return 1;
