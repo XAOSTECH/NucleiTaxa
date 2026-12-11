@@ -151,6 +151,7 @@ jobs:
               const knownBotAuthors = new Set([
                 'xaostech[bot]',
                 'xaos-tech',
+                'xaostech-security[bot]',
                 'copilot-swe-agent[bot]',
                 'github-agentic-autofix[bot]',
                 'github-actions[bot]',
@@ -304,15 +305,20 @@ jobs:
                 });
                 const identityText = `${pr.title || ''}\n${pr.body || ''}\n${headRef || ''}`;
                 const identities = new Set();
+                const issueNumbers = new Set();
+                const alertNumbers = new Set();
                 for (const match of identityText.matchAll(/(?:codeql|code-scanning)[^\n#]*alert\s*#(\d+)/gi)) {
                   identities.add(`codeql-alert-${match[1]}`);
+                  alertNumbers.add(parseInt(match[1], 10));
                 }
                 for (const match of identityText.matchAll(/fix\/copilot-autofix-(\d+)/gi)) {
                   identities.add(`codeql-alert-${match[1]}`);
+                  alertNumbers.add(parseInt(match[1], 10));
                 }
                 for (const match of identityText.matchAll(/(?:fixes|closes)\s+#(\d+)/gi)) {
                   const issueNumber = parseInt(match[1], 10);
                   identities.add(`issue-${issueNumber}`);
+                  issueNumbers.add(issueNumber);
                   try {
                     const { data: issue } = await github.rest.issues.get({
                       owner,
@@ -321,6 +327,11 @@ jobs:
                     });
                     for (const alertMatch of `${issue.title || ''}\n${issue.body || ''}`.matchAll(/Alert #(\d+)/gi)) {
                       identities.add(`codeql-alert-${alertMatch[1]}`);
+                      alertNumbers.add(parseInt(alertMatch[1], 10));
+                    }
+                    for (const alertMatch of `${issue.title || ''}\n${issue.body || ''}`.matchAll(/security\/code-scanning\/(\d+)/gi)) {
+                      identities.add(`codeql-alert-${alertMatch[1]}`);
+                      alertNumbers.add(parseInt(alertMatch[1], 10));
                     }
                   } catch (error) {
                     core.warning(`Could not expand Copilot PR #${number} issue identity: ${error.message}`);
@@ -385,6 +396,8 @@ jobs:
                   head_ref: headRef,
                   base_ref: pr.base.ref,
                   expected_head_sha: number === verifyNumber ? (process.env.VERIFY_HEAD_SHA || '') : '',
+                  issue_numbers: [...issueNumbers].sort((left, right) => left - right),
+                  alert_numbers: [...alertNumbers].sort((left, right) => left - right),
                 });
               } catch (error) {
                 core.warning(`Could not inspect PR #${number}: ${error.message}`);
@@ -411,6 +424,8 @@ jobs:
           IDENTITY_OUTCOME: ${{ steps.identity.outputs.gpg-outcome }}
           BOT_NAME: ${{ vars.BOT_NAME || 'xaos-bot' }}
           BOT_EMAIL: ${{ vars.BOT_EMAIL || '262248812+xaos-bot@users.noreply.github.com' }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
         run: |
           set -euo pipefail
           git config user.name "$BOT_NAME"
@@ -426,6 +441,8 @@ jobs:
                 {
                   lower = tolower($0)
                   if (lower ~ /^[[:space:]]*(co-authored-by|signed-off-by):/) next
+                  if (lower ~ /^[[:space:]]*(pr|tracking issue|codeql alert|copilot commit|workflow run|codeql alert set):/) next
+                  if (lower ~ /^[[:space:]]*-[[:space:]]*(alert|tracking issue|copilot commit|workflow run):/) next
                   lines[++count] = $0
                 }
                 END {
@@ -433,6 +450,22 @@ jobs:
                   for (i = 1; i <= count; i++) print lines[i]
                 }
               ' > "$message_file"
+
+            for issue_number in $ISSUE_NUMBERS; do
+              printf '\nTracking issue: #%s\n' "$issue_number" >>"$message_file"
+            done
+            for alert_number in $ALERT_NUMBERS; do
+              alert_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/security/code-scanning/$alert_number"
+              if ! grep -Fq "$alert_url" "$message_file"; then
+                printf '\nCodeQL alert: %s\n' "$alert_url" >>"$message_file"
+              fi
+            done
+            if [[ -n "$PR_NUMBER" ]] && ! grep -Fq "/pull/$PR_NUMBER" "$message_file"; then
+              printf '\nPR: #%s\n' "$PR_NUMBER" >>"$message_file"
+            fi
+            if [[ -n "${GITHUB_RUN_ID:-}" ]] && ! grep -Fq "/actions/runs/$GITHUB_RUN_ID" "$message_file"; then
+              printf '\nWorkflow run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >>"$message_file"
+            fi
 
             local author_name author_email author_date committer_date
             author_name=$(git show -s --format=%an "$commit_sha")
@@ -444,12 +477,16 @@ jobs:
               GIT_AUTHOR_NAME="$author_name" \
               GIT_AUTHOR_EMAIL="$author_email" \
               GIT_AUTHOR_DATE="$author_date" \
+              GIT_COMMITTER_NAME="$BOT_NAME" \
+              GIT_COMMITTER_EMAIL="$BOT_EMAIL" \
               GIT_COMMITTER_DATE="$committer_date" \
                 git commit -S -F "$message_file"
             else
               GIT_AUTHOR_NAME="$author_name" \
               GIT_AUTHOR_EMAIL="$author_email" \
               GIT_AUTHOR_DATE="$author_date" \
+              GIT_COMMITTER_NAME="$BOT_NAME" \
+              GIT_COMMITTER_EMAIL="$BOT_EMAIL" \
               GIT_COMMITTER_DATE="$committer_date" \
                 git commit -F "$message_file"
             fi
@@ -460,6 +497,8 @@ jobs:
             HEAD_REF=$(jq -r '.head_ref' <<<"$ref")
             BASE_REF=$(jq -r '.base_ref' <<<"$ref")
             EXPECTED_HEAD_SHA=$(jq -r '.expected_head_sha // ""' <<<"$ref")
+            ISSUE_NUMBERS=$(jq -r '.issue_numbers // [] | .[]' <<<"$ref" | xargs)
+            ALERT_NUMBERS=$(jq -r '.alert_numbers // [] | .[]' <<<"$ref" | xargs)
 
             git fetch --no-tags origin \
               "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF" \
@@ -616,9 +655,8 @@ jobs:
               core.setOutput('merged_pr_numbers', '[]');
               return;
             }
-            if (pr.data.mergeable === false ||
-                ['DIRTY', 'DRAFT', 'BEHIND', 'BLOCKED', 'UNKNOWN'].includes(pr.data.merge_state_status)) {
-              core.warning(`Skipping PR #${prNumber}: merge state ${pr.data.merge_state_status || 'unknown'}`);
+            if (['DIRTY', 'DRAFT'].includes(pr.data.merge_state_status)) {
+              core.warning(`Skipping PR #${prNumber}: merge state ${pr.data.merge_state_status}`);
               core.setOutput('merged_pr_numbers', '[]');
               return;
             }
@@ -668,7 +706,8 @@ jobs:
               }
               mergeSha = rewrittenSha;
             } else if (expectedHead && pr.data.head.sha !== expectedHead) {
-              core.setFailed(`Head SHA changed for PR #${prNumber}; expected ${expectedHead}, got ${pr.data.head.sha}`);
+              core.warning(`Head SHA changed for PR #${prNumber}; expected ${expectedHead}, got ${pr.data.head.sha}. Waiting for a new validation artifact.`);
+              core.setOutput('merged_pr_numbers', '[]');
               return;
             }
 
@@ -679,11 +718,12 @@ jobs:
               while (true) {
                 const fresh = await github.rest.pulls.get({ owner, repo, pull_number: prNumber });
                 if (fresh.data.state !== 'open' || fresh.data.draft) return false;
-                if (fresh.data.mergeable === false) {
-                  core.warning(`PR #${prNumber} is not mergeable (${fresh.data.merge_state_status || 'unknown'})`);
+                if (['DIRTY', 'DRAFT'].includes(fresh.data.merge_state_status) ||
+                    (fresh.data.mergeable === false && fresh.data.merge_state_status === 'DIRTY')) {
+                  core.warning(`PR #${prNumber} is not mergeable (${fresh.data.merge_state_status})`);
                   return false;
                 }
-                const blockedStates = new Set(['DIRTY', 'DRAFT', 'BEHIND', 'BLOCKED', 'UNKNOWN']);
+                const blockedStates = new Set(['BEHIND', 'BLOCKED', 'UNKNOWN']);
                 if (blockedStates.has(fresh.data.merge_state_status)) {
                   core.info(`PR #${prNumber} merge state: ${fresh.data.merge_state_status}; waiting before merge`);
                 }
@@ -762,6 +802,7 @@ jobs:
               author === 'dependabot[bot]' ||
               author === 'xaostech[bot]' ||
               author === 'xaos-tech' ||
+              author === 'xaostech-security[bot]' ||
               author === 'copilot-swe-agent[bot]' ||
               author === 'github-agentic-autofix[bot]' ||
               author === 'github-actions[bot]' ||
@@ -824,9 +865,8 @@ jobs:
                 core.info(`Skipping PR #${prNumber}: draft or not open`);
                 continue;
               }
-              if (pr.data.mergeable === false ||
-                  ['DIRTY', 'DRAFT', 'BEHIND', 'BLOCKED', 'UNKNOWN'].includes(pr.data.merge_state_status)) {
-                core.warning(`Skipping PR #${prNumber}: merge state ${pr.data.merge_state_status || 'unknown'}`);
+              if (['DIRTY', 'DRAFT'].includes(pr.data.merge_state_status)) {
+                core.warning(`Skipping PR #${prNumber}: merge state ${pr.data.merge_state_status}`);
                 continue;
               }
               const rewriteEntry = rewriteMap.find(entry => entry.number === prNumber);
@@ -880,9 +920,12 @@ jobs:
                 while (true) {
                   const fresh = await github.rest.pulls.get({ owner, repo, pull_number: prNumber });
                   if (fresh.data.state !== 'open' || fresh.data.draft) return false;
-                  if (fresh.data.mergeable === false) return false;
-                  const blockedStates = new Set(['DIRTY', 'DRAFT', 'BEHIND', 'BLOCKED', 'UNKNOWN']);
-                  if (blockedStates.has(fresh.data.merge_state_status)) return false;
+                  if (['DIRTY', 'DRAFT'].includes(fresh.data.merge_state_status) ||
+                      (fresh.data.mergeable === false && fresh.data.merge_state_status === 'DIRTY')) return false;
+                  const blockedStates = new Set(['BEHIND', 'BLOCKED', 'UNKNOWN']);
+                  if (blockedStates.has(fresh.data.merge_state_status)) {
+                    core.info(`PR #${prNumber} merge state: ${fresh.data.merge_state_status}; waiting before merge`);
+                  }
                   const { data: checkData } = await github.rest.checks.listForRef({
                     owner,
                     repo,
@@ -899,7 +942,9 @@ jobs:
                   );
                   if (failed.length > 0) return false;
                   const pending = relevant.filter(run => run.status !== 'completed');
-                  if (pending.length === 0) return fresh.data.mergeable === true;
+                  if (pending.length === 0 &&
+                      !blockedStates.has(fresh.data.merge_state_status) &&
+                      fresh.data.mergeable === true) return true;
                   if (Date.now() + pollMs > deadline) {
                     core.warning(`Timed out waiting for PR #${prNumber} merge gate`);
                     return false;
@@ -945,6 +990,7 @@ jobs:
                 author === 'dependabot[bot]' ||
                 author === 'xaostech[bot]' ||
                 author === 'xaos-tech' ||
+                author === 'xaostech-security[bot]' ||
                 author === 'copilot-swe-agent[bot]' ||
                 author === 'github-agentic-autofix[bot]' ||
                 author === 'github-actions[bot]' ||
@@ -1000,6 +1046,7 @@ jobs:
               'dependabot[bot]',
               'xaostech[bot]',
               'xaos-tech',
+              'xaostech-security[bot]',
               'copilot-swe-agent[bot]',
               'github-agentic-autofix[bot]',
               'github-actions[bot]',
@@ -1019,6 +1066,8 @@ jobs:
               if (/^fix\/auto-remediate-/i.test(ref || '')) return 'auto-remediate';
               if (/^copilot\//i.test(ref || '')) return 'copilot-autofix';
               if (/^fix\/copilot-autofix-/i.test(ref || '')) return 'copilot-autofix';
+              if (/^fix\/security-autofix-/i.test(ref || '')) return 'security-autofix';
+              if (/^fix\/security-deterministic-/i.test(ref || '')) return 'security-deterministic';
               if (/^fix\/security-unpinned-/i.test(ref || '')) return 'security-unpinned';
               if (/^fix\/security-unquoted-/i.test(ref || '')) return 'security-unquoted';
               if (/^fix\/security-code-injection-/i.test(ref || '')) return 'security-code-injection';
@@ -1142,6 +1191,7 @@ jobs:
                 mergedFamily === 'security-unquoted' ||
                 mergedFamily === 'security-code-injection' ||
                 mergedFamily === 'security-autofix' ||
+                mergedFamily === 'security-deterministic' ||
                 [...mergedIdentity].some(identity =>
                   identity.startsWith('codeql-alert-') || identity.startsWith('issue-'));
 
