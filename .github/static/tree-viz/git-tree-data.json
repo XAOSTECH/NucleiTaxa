@@ -3,10 +3,956 @@
     "repository": "NucleiTaxa",
     "current_branch": "main",
     "repo_url": "https://github.com/XAOSTECH/NucleiTaxa",
-    "generated": "2026-10-18T16:24:17Z",
+    "generated": "2026-12-25T18:24:38Z",
     "max_commits": 500
   },
   "commits": [
+  {
+    "sha": "c88c74003bf9b4250a27ae0cad5ca79fb0496c2a",
+    "short": "c88c740",
+    "parents": "4e8c107856b7f97fa9af062e2ddc1331a4274b35",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-25T19:24:38+01:00",
+    "timestamp": 1798223078,
+    "subject": "chore(dc-init): load workflows,actions",
+    "refs": "HEAD -> main, origin/main"
+  },
+  {
+    "sha": "4e8c107856b7f97fa9af062e2ddc1331a4274b35",
+    "short": "4e8c107",
+    "parents": "2a645bbb37de80f1fb54777e8b69e4d504745063",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-21T04:43:30Z",
+    "timestamp": 1797828210,
+    "subject": "chore(workflows): update source-resolved action dependencies chore(workflows): update source-resolved action dependencies",
+    "refs": ""
+  },
+  {
+    "sha": "61af028f67f51839d0b9b9312189a0ffe8410172",
+    "short": "61af028",
+    "parents": "2a645bbb37de80f1fb54777e8b69e4d504745063",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-21T04:43:30Z",
+    "timestamp": 1797828210,
+    "subject": "chore(workflows): update source-resolved action dependencies chore(workflows): update source-resolved action dependencies",
+    "refs": "origin/chore/update-actions-20261221-044330"
+  },
+  {
+    "sha": "f15d3b8c8ed1ae2028e0f421182f5772e3da8947",
+    "short": "f15d3b8",
+    "parents": "2a645bbb37de80f1fb54777e8b69e4d504745063",
+    "author": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+    "date": "2026-12-20T16:22:00Z",
+    "timestamp": 1797783720,
+    "subject": "deps(deps): bump signpath/github-action-submit-signing-request",
+    "refs": "origin/dependabot/github_actions/signpath/github-action-submit-signing-request-3.3"
+  },
+  {
+    "sha": "38bda39004b81ef782f2c4202c8b9d17caa2a41f",
+    "short": "38bda39",
+    "parents": "2a645bbb37de80f1fb54777e8b69e4d504745063",
+    "author": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+    "date": "2026-12-20T16:21:58Z",
+    "timestamp": 1797783718,
+    "subject": "deps(deps): bump XAOSTECH/dev-control/.github/actions/identity",
+    "refs": "origin/dependabot/github_actions/XAOSTECH/dev-control/dot-github/actions/identity-54985acf331fb7c01d6da50720f155b7667fe91a"
+  },
+  {
+    "sha": "2a645bbb37de80f1fb54777e8b69e4d504745063",
+    "short": "2a645bb",
+    "parents": "21346ab9caf6af56894a84cced0bba4be7da6ad8",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-14T12:32:47Z",
+    "timestamp": 1797251567,
+    "subject": "chore(workflows): update source-resolved action dependencies chore(workflows): update source-resolved action dependencies",
+    "refs": ""
+  },
+  {
+    "sha": "f10209d4aad0cd45f1abbe13d9f32ee858a60d79",
+    "short": "f10209d",
+    "parents": "21346ab9caf6af56894a84cced0bba4be7da6ad8",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-14T12:32:47Z",
+    "timestamp": 1797251567,
+    "subject": "chore(workflows): update source-resolved action dependencies chore(workflows): update source-resolved action dependencies",
+    "refs": "origin/chore/update-actions-20261214-123247"
+  },
+  {
+    "sha": "9f9d6db10734b3b9f79a8d53df223cc6f696c67f",
+    "short": "9f9d6db",
+    "parents": "f09e51d25cae0a6c6b86098e4f8dac37337ac16d",
+    "author": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+    "date": "2026-12-13T16:21:55Z",
+    "timestamp": 1797178915,
+    "subject": "deps(deps): bump actions/checkout from 6 to 7",
+    "refs": "origin/dependabot/github_actions/actions/checkout-7"
+  },
+  {
+    "sha": "21346ab9caf6af56894a84cced0bba4be7da6ad8",
+    "short": "21346ab",
+    "parents": "4e86dbaf39ef3d139bfe0d623ed28ca4a2cf8e84",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T21:00:29+01:00",
+    "timestamp": 1797019229,
+    "subject": "chore(dc-init): load workflows,actions,docs",
+    "refs": ""
+  },
+  {
+    "sha": "f09e51d25cae0a6c6b86098e4f8dac37337ac16d",
+    "short": "f09e51d",
+    "parents": "4e86dbaf39ef3d139bfe0d623ed28ca4a2cf8e84",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T21:00:29+01:00",
+    "timestamp": 1797019229,
+    "subject": "chore(dc-init): load workflows,actions,docs",
+    "refs": ""
+  },
+  {
+    "sha": "00173ec50344cd6803b173ce8f0fabce70375000",
+    "short": "00173ec",
+    "parents": "29c13f2f94f71b7e60d770264da3558a454fef15",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-restore-20261211T195612Z"
+  },
+  {
+    "sha": "29c13f2f94f71b7e60d770264da3558a454fef15",
+    "short": "29c13f2",
+    "parents": "58d6a186660a17f11d4d5d98cb18dfa9a07b0333",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "58d6a186660a17f11d4d5d98cb18dfa9a07b0333",
+    "short": "58d6a18",
+    "parents": "cc320f7a84aa184a04edf9962b8ec944c566f1dd",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T17:23:19+01:00",
+    "timestamp": 1797006199,
+    "subject": "chore(dc-init): load workflows,actions,docs",
+    "refs": ""
+  },
+  {
+    "sha": "cc320f7a84aa184a04edf9962b8ec944c566f1dd",
+    "short": "cc320f7",
+    "parents": "6cb6cea18a1b56988574619d512d22bde54b7370",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:54:05Z",
+    "timestamp": 1797004445,
+    "subject": "fix(security): apply ShellCheck, shfmt and CodeQL remediation",
+    "refs": ""
+  },
+  {
+    "sha": "6cb6cea18a1b56988574619d512d22bde54b7370",
+    "short": "6cb6cea",
+    "parents": "7833b92df4f8111363c25825acd5e2e1ee102f89",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:53:59Z",
+    "timestamp": 1797004439,
+    "subject": "chore(workflows): update source-resolved action dependencies",
+    "refs": ""
+  },
+  {
+    "sha": "7833b92df4f8111363c25825acd5e2e1ee102f89",
+    "short": "7833b92",
+    "parents": "7e3c886d64280476540ff391039096a69f595e79",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T14:50:43Z",
+    "timestamp": 1797000643,
+    "subject": "security(alerts): remediate code scanning alerts",
+    "refs": ""
+  },
+  {
+    "sha": "b9dc35c6aa2ee09d68669cae7deba20b1bdb5f17",
+    "short": "b9dc35c",
+    "parents": "843a805344bf08fb29796ae59471deafad030bc8",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-restore-20261211T195451Z"
+  },
+  {
+    "sha": "843a805344bf08fb29796ae59471deafad030bc8",
+    "short": "843a805",
+    "parents": "49b29e3f49bbeb98b633de668bb28b36de92c7f4",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "49b29e3f49bbeb98b633de668bb28b36de92c7f4",
+    "short": "49b29e3",
+    "parents": "2475971bfa5723fe5a8590478a7be8c54e53218e",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T17:23:19+01:00",
+    "timestamp": 1797006199,
+    "subject": "chore(dc-init): load workflows,actions,docs",
+    "refs": ""
+  },
+  {
+    "sha": "2475971bfa5723fe5a8590478a7be8c54e53218e",
+    "short": "2475971",
+    "parents": "03705685b7c6352be7e7598fec6704a7356683d5",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:54:05Z",
+    "timestamp": 1797004445,
+    "subject": "fix(security): apply ShellCheck, shfmt and CodeQL remediation",
+    "refs": ""
+  },
+  {
+    "sha": "03705685b7c6352be7e7598fec6704a7356683d5",
+    "short": "0370568",
+    "parents": "e76ecce8ee408e8adcb8b392fce8cbf06016bc73",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:53:59Z",
+    "timestamp": 1797004439,
+    "subject": "chore(workflows): update source-resolved action dependencies",
+    "refs": ""
+  },
+  {
+    "sha": "e76ecce8ee408e8adcb8b392fce8cbf06016bc73",
+    "short": "e76ecce",
+    "parents": "7e3c886d64280476540ff391039096a69f595e79",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T14:50:43Z",
+    "timestamp": 1797000643,
+    "subject": "security(alerts): remediate code scanning alerts",
+    "refs": ""
+  },
+  {
+    "sha": "f3242a570836c14593f41260d27256771dd13de9",
+    "short": "f3242a5",
+    "parents": "c9d2f6dec0aea4065becf0a58c0a74666458833b",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-restore-20261211T195257Z"
+  },
+  {
+    "sha": "c9d2f6dec0aea4065becf0a58c0a74666458833b",
+    "short": "c9d2f6d",
+    "parents": "da144924fecdf0bd1e2eeba13218d23ba0a579a2",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "da144924fecdf0bd1e2eeba13218d23ba0a579a2",
+    "short": "da14492",
+    "parents": "577bed908e1afcd0ce28feed8bbd5ce8e6cc312d",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T17:23:19+01:00",
+    "timestamp": 1797006199,
+    "subject": "chore(dc-init): load workflows,actions,docs",
+    "refs": ""
+  },
+  {
+    "sha": "577bed908e1afcd0ce28feed8bbd5ce8e6cc312d",
+    "short": "577bed9",
+    "parents": "f3394f1d096791a0be71d3d0a13295883b90056b",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:54:05Z",
+    "timestamp": 1797004445,
+    "subject": "fix(security): apply ShellCheck, shfmt and CodeQL remediation",
+    "refs": ""
+  },
+  {
+    "sha": "f3394f1d096791a0be71d3d0a13295883b90056b",
+    "short": "f3394f1",
+    "parents": "dbdb9cc65e74d0751c7895a9134613bac0980843",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:53:59Z",
+    "timestamp": 1797004439,
+    "subject": "chore(workflows): update source-resolved action dependencies",
+    "refs": ""
+  },
+  {
+    "sha": "dbdb9cc65e74d0751c7895a9134613bac0980843",
+    "short": "dbdb9cc",
+    "parents": "7e3c886d64280476540ff391039096a69f595e79",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T14:50:43Z",
+    "timestamp": 1797000643,
+    "subject": "security(alerts): remediate code scanning alerts",
+    "refs": ""
+  },
+  {
+    "sha": "f0609d074ca75e965a53f2df2697ab46f4fbf0cd",
+    "short": "f0609d0",
+    "parents": "efb172720e4ab3c96573e8cec21c620b40de36d9",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-restore-20261211T193003Z"
+  },
+  {
+    "sha": "efb172720e4ab3c96573e8cec21c620b40de36d9",
+    "short": "efb1727",
+    "parents": "c20d7a9b7519476b6da2055455a329c46343a7a9",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "c20d7a9b7519476b6da2055455a329c46343a7a9",
+    "short": "c20d7a9",
+    "parents": "4b8b9f5c2ece089f9d35b7c3ee404bd95cb1f2c9",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T17:23:19+01:00",
+    "timestamp": 1797006199,
+    "subject": "chore(dc-init): load workflows,actions,docs",
+    "refs": ""
+  },
+  {
+    "sha": "4b8b9f5c2ece089f9d35b7c3ee404bd95cb1f2c9",
+    "short": "4b8b9f5",
+    "parents": "af4eeb63996cd480aa65c5eb18019204ce3c538d",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:54:05Z",
+    "timestamp": 1797004445,
+    "subject": "fix(security): apply ShellCheck, shfmt and CodeQL remediation",
+    "refs": ""
+  },
+  {
+    "sha": "af4eeb63996cd480aa65c5eb18019204ce3c538d",
+    "short": "af4eeb6",
+    "parents": "1bc1c0dd72b7c2b22870b23708a99a227c50ad71",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:53:59Z",
+    "timestamp": 1797004439,
+    "subject": "chore(workflows): update source-resolved action dependencies",
+    "refs": ""
+  },
+  {
+    "sha": "1bc1c0dd72b7c2b22870b23708a99a227c50ad71",
+    "short": "1bc1c0d",
+    "parents": "7e3c886d64280476540ff391039096a69f595e79",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T14:50:43Z",
+    "timestamp": 1797000643,
+    "subject": "security(alerts): remediate code scanning alerts",
+    "refs": ""
+  },
+  {
+    "sha": "94804eefbec09e8bdb2282381cafc36d39001378",
+    "short": "94804ee",
+    "parents": "d30df927e96514e9d742fa0c5c76dc97167734f8",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-sign-20261211T195716Z, tag: backup/main-pre-sign-20261211T194259Z, tag: backup/main-pre-sign-20261211T193112Z, tag: backup/main-pre-sign-20261211T191235Z, tag: backup/main-pre-sign-20261211T181741Z, tag: backup/main-pre-sign-20261211T174943Z, origin/restore/main-pre-sign-20261211T174943Z-20261211T195612Z, origin/restore/main-pre-sign-20261211T174943Z-20261211T195451Z, origin/restore/main-pre-sign-20261211T174943Z-20261211T195257Z, origin/restore/main-pre-sign-20261211T174943Z-20261211T194146Z, origin/restore/main-pre-sign-20261211T174943Z-20261211T193003Z, origin/restore/main-pre-sign-20261211T174943Z-20261211T191111Z, origin/restore/main-pre-sign-20261211T174943Z-20261211T181621Z, origin/restore/backup/main-pre-sign-20261211T174943Z-20261211T180448Z, origin/restore/backup/main-pre-sign-20261211T174943Z-20261211T180401Z"
+  },
+  {
+    "sha": "ecc725ee3ddb4b5aa383bf806e01502b844a6d30",
+    "short": "ecc725e",
+    "parents": "50ed9efec10109d0eba1963ad3ec1ad6d3e11da0",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-restore-20261211T191111Z"
+  },
+  {
+    "sha": "13e8f38c9daf46d6300600b3ff5b0ca3380953a9",
+    "short": "13e8f38",
+    "parents": "42e8e0acf8f1a720169eb62945d898af127b997e",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-restore-20261211T194146Z"
+  },
+  {
+    "sha": "a1a8f400cdd63a2fb063994bc3c06bb62c647ae8",
+    "short": "a1a8f40",
+    "parents": "d551acf90b6bb4d1ccf7fb9d9c9f7d2937423ef0",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-sign-20261211T181944Z"
+  },
+  {
+    "sha": "bb5c40d26a2d8e1e7e8ff3eb024ee559382599da",
+    "short": "bb5c40d",
+    "parents": "538ec1cf93f9786d99ae42b3deefbe9ce36a789b",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-sign-20261211T185408Z, tag: backup/main-pre-sign-20261211T183317Z"
+  },
+  {
+    "sha": "0590004a0f0a7aeeed80596b7d49891880a20e30",
+    "short": "0590004",
+    "parents": "79b1c409a306caf1bcbdd3d8362ccf32662d601b",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-sign-20261211T190636Z"
+  },
+  {
+    "sha": "1d2cd63fb5d4b41adad9798e168bf8d44d8cd945",
+    "short": "1d2cd63",
+    "parents": "080c628650d81fed823a8131cd715a3c059d5601",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-sign-20261211T192035Z"
+  },
+  {
+    "sha": "4e86dbaf39ef3d139bfe0d623ed28ca4a2cf8e84",
+    "short": "4e86dba",
+    "parents": "2a1bed407eee85ce149ee123bcda15b3bd78caf8",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": ""
+  },
+  {
+    "sha": "d30df927e96514e9d742fa0c5c76dc97167734f8",
+    "short": "d30df92",
+    "parents": "cd1ccc508598495c8e31f81e633dc32bd0b6e197",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "50ed9efec10109d0eba1963ad3ec1ad6d3e11da0",
+    "short": "50ed9ef",
+    "parents": "cd1ccc508598495c8e31f81e633dc32bd0b6e197",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "42e8e0acf8f1a720169eb62945d898af127b997e",
+    "short": "42e8e0a",
+    "parents": "cd1ccc508598495c8e31f81e633dc32bd0b6e197",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "d551acf90b6bb4d1ccf7fb9d9c9f7d2937423ef0",
+    "short": "d551acf",
+    "parents": "cd1ccc508598495c8e31f81e633dc32bd0b6e197",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "538ec1cf93f9786d99ae42b3deefbe9ce36a789b",
+    "short": "538ec1c",
+    "parents": "cd1ccc508598495c8e31f81e633dc32bd0b6e197",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "79b1c409a306caf1bcbdd3d8362ccf32662d601b",
+    "short": "79b1c40",
+    "parents": "cd1ccc508598495c8e31f81e633dc32bd0b6e197",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "080c628650d81fed823a8131cd715a3c059d5601",
+    "short": "080c628",
+    "parents": "cd1ccc508598495c8e31f81e633dc32bd0b6e197",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "2a1bed407eee85ce149ee123bcda15b3bd78caf8",
+    "short": "2a1bed4",
+    "parents": "cd1ccc508598495c8e31f81e633dc32bd0b6e197",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "c817e66c4e987e6f26ad64c46a1831fbae55171c",
+    "short": "c817e66",
+    "parents": "1a0fa157f115e8e876432ac7151c69d7dabe0b5b",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "origin/copilot/security-alerts-manual-review-again"
+  },
+  {
+    "sha": "6a479af226698f68ba2661af1c555bae4c15ef21",
+    "short": "6a479af",
+    "parents": "7194794c7df9c36f98154afac19512b5f3f32374",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:58:07Z",
+    "timestamp": 1797008287,
+    "subject": "fix(server): validate analytics port values",
+    "refs": "tag: backup/main-pre-restore-20261211T181621Z"
+  },
+  {
+    "sha": "1a0fa157f115e8e876432ac7151c69d7dabe0b5b",
+    "short": "1a0fa15",
+    "parents": "cd1ccc508598495c8e31f81e633dc32bd0b6e197",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "7194794c7df9c36f98154afac19512b5f3f32374",
+    "short": "7194794",
+    "parents": "cd1ccc508598495c8e31f81e633dc32bd0b6e197",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T16:55:28Z",
+    "timestamp": 1797008128,
+    "subject": "fix(server): clear loop variable alert",
+    "refs": ""
+  },
+  {
+    "sha": "cd1ccc508598495c8e31f81e633dc32bd0b6e197",
+    "short": "cd1ccc5",
+    "parents": "579ade49e5ad9ab6b165dd834690f12fc816ab83",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T17:23:19+01:00",
+    "timestamp": 1797006199,
+    "subject": "chore(dc-init): load workflows,actions,docs",
+    "refs": "tag: backup/main-pre-sign-20261211T174716Z"
+  },
+  {
+    "sha": "520026b6cf31b59f613e3e26f55710116f794e5c",
+    "short": "520026b",
+    "parents": "bd9c98ddca3b05bbd705cbb78eedd60671cd1a1a",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:54:05Z",
+    "timestamp": 1797004445,
+    "subject": "fix(security): apply ShellCheck, shfmt and CodeQL remediation",
+    "refs": "tag: backup/main-pre-sign-20261211T155924Z"
+  },
+  {
+    "sha": "bd9c98ddca3b05bbd705cbb78eedd60671cd1a1a",
+    "short": "bd9c98d",
+    "parents": "1aa59b8a535c0810fa3c9e9cef09fbb758ccb6f1",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:53:59Z",
+    "timestamp": 1797004439,
+    "subject": "chore(workflows): update source-resolved action dependencies",
+    "refs": ""
+  },
+  {
+    "sha": "b29534928a222972c0ac09329493a35585b0e983",
+    "short": "b295349",
+    "parents": "1aa59b8a535c0810fa3c9e9cef09fbb758ccb6f1",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:54:05Z",
+    "timestamp": 1797004445,
+    "subject": "fix(security): apply ShellCheck, shfmt and CodeQL remediation",
+    "refs": "origin/fix/auto-remediate-20261211-155405"
+  },
+  {
+    "sha": "ad3718ec53f7f6823d774574df1798de0e5ec24a",
+    "short": "ad3718e",
+    "parents": "1aa59b8a535c0810fa3c9e9cef09fbb758ccb6f1",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:53:59Z",
+    "timestamp": 1797004439,
+    "subject": "chore(workflows): update source-resolved action dependencies",
+    "refs": "origin/chore/update-actions-20261211-155359"
+  },
+  {
+    "sha": "579ade49e5ad9ab6b165dd834690f12fc816ab83",
+    "short": "579ade4",
+    "parents": "87f02cdca348bb6fd0a27e41cbb50cd1121c2fc4",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:54:05Z",
+    "timestamp": 1797004445,
+    "subject": "fix(security): apply ShellCheck, shfmt and CodeQL remediation",
+    "refs": "tag: backup/main-pre-sign-20261211T162044Z"
+  },
+  {
+    "sha": "87f02cdca348bb6fd0a27e41cbb50cd1121c2fc4",
+    "short": "87f02cd",
+    "parents": "ef76eda6a3374a4a67b7d76f58f5efe1302abe46",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-12-11T15:53:59Z",
+    "timestamp": 1797004439,
+    "subject": "chore(workflows): update source-resolved action dependencies",
+    "refs": ""
+  },
+  {
+    "sha": "1aa59b8a535c0810fa3c9e9cef09fbb758ccb6f1",
+    "short": "1aa59b8",
+    "parents": "7e3c886d64280476540ff391039096a69f595e79",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T14:50:43Z",
+    "timestamp": 1797000643,
+    "subject": "security(alerts): remediate code scanning alerts",
+    "refs": "origin/fix/copilot-autofix-3, origin/copilot/security-alerts-manual-review"
+  },
+  {
+    "sha": "ef76eda6a3374a4a67b7d76f58f5efe1302abe46",
+    "short": "ef76eda",
+    "parents": "7e3c886d64280476540ff391039096a69f595e79",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-11T14:50:43Z",
+    "timestamp": 1797000643,
+    "subject": "security(alerts): remediate code scanning alerts",
+    "refs": ""
+  },
+  {
+    "sha": "0c9cdf07f416519b57fb21bf3f20b260771c14a0",
+    "short": "0c9cdf0",
+    "parents": "8ceb183ca55036f526f86c2a485e5f38c4e43ab2",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-10T16:13:51+01:00",
+    "timestamp": 1796915631,
+    "subject": "chore(dc-init): load workflows,actions,docs",
+    "refs": "origin/fix/copilot-autofix-9, origin/fix/copilot-autofix-6"
+  },
+  {
+    "sha": "7e3c886d64280476540ff391039096a69f595e79",
+    "short": "7e3c886",
+    "parents": "8ceb183ca55036f526f86c2a485e5f38c4e43ab2",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-10T16:13:51+01:00",
+    "timestamp": 1796915631,
+    "subject": "chore(dc-init): load workflows,actions,docs",
+    "refs": ""
+  },
+  {
+    "sha": "8ceb183ca55036f526f86c2a485e5f38c4e43ab2",
+    "short": "8ceb183",
+    "parents": "5b171c4daa97da74918fc9e9f82303e49fe1681c",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-10T14:00:23Z",
+    "timestamp": 1796911223,
+    "subject": "chore(docs) displace README",
+    "refs": ""
+  },
+  {
+    "sha": "5b171c4daa97da74918fc9e9f82303e49fe1681c",
+    "short": "5b171c4",
+    "parents": "58f6a95f719fc8df71a480268286b8891118b440",
+    "author": "xaoscience",
+    "email": "69734795+xaoscience@users.noreply.github.com",
+    "date": "2026-12-10T12:14:02+01:00",
+    "timestamp": 1796901242,
+    "subject": "chore(dc-init): load workflows,actions,docs",
+    "refs": ""
+  },
+  {
+    "sha": "58f6a95f719fc8df71a480268286b8891118b440",
+    "short": "58f6a95",
+    "parents": "fcdcb6998c0020a62de02c5c5095aa28a10b92a0 0791905ffd4833781447bbd9a68b24b72923b8f5",
+    "author": "github-actions[bot]",
+    "email": "41898282+github-actions[bot]@users.noreply.github.com",
+    "date": "2026-11-29T16:22:48Z",
+    "timestamp": 1795969368,
+    "subject": "Merge pull request #41 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control/dot-github/actions/identity-824a7cebefde5f038e811c92249ada1748382bd1",
+    "refs": ""
+  },
+  {
+    "sha": "fcdcb6998c0020a62de02c5c5095aa28a10b92a0",
+    "short": "fcdcb69",
+    "parents": "35dc1bbcd6d6a8aacb59d6d581f428a9b4cef125 2ed94a37bdb9bd3d7fb7c8278d05048d19ea4aa3",
+    "author": "github-actions[bot]",
+    "email": "41898282+github-actions[bot]@users.noreply.github.com",
+    "date": "2026-11-29T16:22:38Z",
+    "timestamp": 1795969358,
+    "subject": "Merge pull request #40 from XAOSTECH/dependabot/github_actions/signpath/github-action-submit-signing-request-3.2",
+    "refs": ""
+  },
+  {
+    "sha": "0791905ffd4833781447bbd9a68b24b72923b8f5",
+    "short": "0791905",
+    "parents": "35dc1bbcd6d6a8aacb59d6d581f428a9b4cef125",
+    "author": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+    "date": "2026-11-29T16:22:26Z",
+    "timestamp": 1795969346,
+    "subject": "deps(deps): bump XAOSTECH/dev-control/.github/actions/identity",
+    "refs": ""
+  },
+  {
+    "sha": "2ed94a37bdb9bd3d7fb7c8278d05048d19ea4aa3",
+    "short": "2ed94a3",
+    "parents": "35dc1bbcd6d6a8aacb59d6d581f428a9b4cef125",
+    "author": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+    "date": "2026-11-29T16:22:20Z",
+    "timestamp": 1795969340,
+    "subject": "deps(deps): bump signpath/github-action-submit-signing-request",
+    "refs": ""
+  },
+  {
+    "sha": "35dc1bbcd6d6a8aacb59d6d581f428a9b4cef125",
+    "short": "35dc1bb",
+    "parents": "9c0ddefb6f525b9cee03dc907d9a9eb75f1e0f12 4a8e60be48e3eb101a72d7b0e57a08f0fc277c61",
+    "author": "github-actions[bot]",
+    "email": "41898282+github-actions[bot]@users.noreply.github.com",
+    "date": "2026-11-22T16:23:00Z",
+    "timestamp": 1795364580,
+    "subject": "Merge pull request #39 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control/dot-github/actions/identity-a7f2fe60d56304d3724fb6a67f7f74012aa7622d",
+    "refs": ""
+  },
+  {
+    "sha": "9c0ddefb6f525b9cee03dc907d9a9eb75f1e0f12",
+    "short": "9c0ddef",
+    "parents": "3963a09ed15acdd24f989e595328416d7cc51520 0107c89cf5b65ee1f301edecc9e38d22aea2ffad",
+    "author": "github-actions[bot]",
+    "email": "41898282+github-actions[bot]@users.noreply.github.com",
+    "date": "2026-11-22T16:22:47Z",
+    "timestamp": 1795364567,
+    "subject": "Merge pull request #38 from XAOSTECH/dependabot/github_actions/signpath/github-action-submit-signing-request-3.1",
+    "refs": ""
+  },
+  {
+    "sha": "4a8e60be48e3eb101a72d7b0e57a08f0fc277c61",
+    "short": "4a8e60b",
+    "parents": "3963a09ed15acdd24f989e595328416d7cc51520",
+    "author": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+    "date": "2026-11-22T16:22:40Z",
+    "timestamp": 1795364560,
+    "subject": "deps(deps): bump XAOSTECH/dev-control/.github/actions/identity",
+    "refs": ""
+  },
+  {
+    "sha": "0107c89cf5b65ee1f301edecc9e38d22aea2ffad",
+    "short": "0107c89",
+    "parents": "3963a09ed15acdd24f989e595328416d7cc51520",
+    "author": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+    "date": "2026-11-22T16:22:28Z",
+    "timestamp": 1795364548,
+    "subject": "deps(deps): bump signpath/github-action-submit-signing-request",
+    "refs": ""
+  },
+  {
+    "sha": "3963a09ed15acdd24f989e595328416d7cc51520",
+    "short": "3963a09",
+    "parents": "771e2509785596bd662cdb56293e3d82256c27cc 8a45c84c912fe88130b4cc9edd0c29a96e82464e",
+    "author": "github-actions[bot]",
+    "email": "41898282+github-actions[bot]@users.noreply.github.com",
+    "date": "2026-11-15T10:08:24Z",
+    "timestamp": 1794737304,
+    "subject": "Merge pull request #37 from XAOSTECH/humanise/20261115-100801",
+    "refs": ""
+  },
+  {
+    "sha": "8a45c84c912fe88130b4cc9edd0c29a96e82464e",
+    "short": "8a45c84",
+    "parents": "771e2509785596bd662cdb56293e3d82256c27cc",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-11-15T10:08:01Z",
+    "timestamp": 1794737281,
+    "subject": "chore: humanise hard-wrapped comments and prose",
+    "refs": ""
+  },
+  {
+    "sha": "771e2509785596bd662cdb56293e3d82256c27cc",
+    "short": "771e250",
+    "parents": "f842f7a013103f7d55abbf35157af02bd863b7e4 aeb89a794bd6710bfbdb90b2207909e88deb657c",
+    "author": "github-actions[bot]",
+    "email": "41898282+github-actions[bot]@users.noreply.github.com",
+    "date": "2026-11-08T16:22:51Z",
+    "timestamp": 1794154971,
+    "subject": "Merge pull request #36 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control/dot-github/actions/identity-2c6bf8a80c8d34c4cc375a9ed7dd8b86efa3adde",
+    "refs": ""
+  },
+  {
+    "sha": "aeb89a794bd6710bfbdb90b2207909e88deb657c",
+    "short": "aeb89a7",
+    "parents": "f842f7a013103f7d55abbf35157af02bd863b7e4",
+    "author": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+    "date": "2026-11-08T16:22:32Z",
+    "timestamp": 1794154952,
+    "subject": "deps(deps): bump XAOSTECH/dev-control/.github/actions/identity",
+    "refs": ""
+  },
+  {
+    "sha": "f842f7a013103f7d55abbf35157af02bd863b7e4",
+    "short": "f842f7a",
+    "parents": "dea85fd2a5c1dc3812bc00751ed8fb09faa1bbbd 263079090dda8a5e77b9b384e97ea2913832cb65",
+    "author": "github-actions[bot]",
+    "email": "41898282+github-actions[bot]@users.noreply.github.com",
+    "date": "2026-11-01T16:27:00Z",
+    "timestamp": 1793550420,
+    "subject": "Merge pull request #35 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control/dot-github/actions/identity-e852959b07d8872128ab2b1855c620864eef18d0",
+    "refs": ""
+  },
+  {
+    "sha": "263079090dda8a5e77b9b384e97ea2913832cb65",
+    "short": "2630790",
+    "parents": "dea85fd2a5c1dc3812bc00751ed8fb09faa1bbbd",
+    "author": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+    "date": "2026-11-01T16:26:39Z",
+    "timestamp": 1793550399,
+    "subject": "deps(deps): bump XAOSTECH/dev-control/.github/actions/identity",
+    "refs": ""
+  },
+  {
+    "sha": "dea85fd2a5c1dc3812bc00751ed8fb09faa1bbbd",
+    "short": "dea85fd",
+    "parents": "2a496fe4eca7ba600c23ec4b96c187c64c07c6c5 584c611d0576b7ee09c750ba08bfbfc590719ca2",
+    "author": "xaostech[bot]",
+    "email": "260314499+xaostech[bot]@users.noreply.github.com",
+    "date": "2026-10-25T16:24:14Z",
+    "timestamp": 1792945454,
+    "subject": "Merge pull request #34 from XAOSTECH:dependabot/github_actions/XAOSTECH/dev-control/dot-github/actions/identity-8f5ce9bfaeca5d41d8b9110de549af38c25614b1",
+    "refs": ""
+  },
+  {
+    "sha": "2a496fe4eca7ba600c23ec4b96c187c64c07c6c5",
+    "short": "2a496fe",
+    "parents": "616a27bdf642f4b50004c32741a84a4d08d60eb6 3b209b48f139f640655b3d1582fa9c99e3872f8e",
+    "author": "github-actions[bot]",
+    "email": "41898282+github-actions[bot]@users.noreply.github.com",
+    "date": "2026-10-25T16:23:58Z",
+    "timestamp": 1792945438,
+    "subject": "Merge pull request #33 from XAOSTECH/dependabot/github_actions/actions/create-github-app-token-3",
+    "refs": ""
+  },
+  {
+    "sha": "584c611d0576b7ee09c750ba08bfbfc590719ca2",
+    "short": "584c611",
+    "parents": "616a27bdf642f4b50004c32741a84a4d08d60eb6",
+    "author": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+    "date": "2026-10-25T16:23:43Z",
+    "timestamp": 1792945423,
+    "subject": "deps(deps): bump XAOSTECH/dev-control/.github/actions/identity",
+    "refs": ""
+  },
+  {
+    "sha": "3b209b48f139f640655b3d1582fa9c99e3872f8e",
+    "short": "3b209b4",
+    "parents": "616a27bdf642f4b50004c32741a84a4d08d60eb6",
+    "author": "dependabot[bot]",
+    "email": "49699333+dependabot[bot]@users.noreply.github.com",
+    "date": "2026-10-25T16:23:37Z",
+    "timestamp": 1792945417,
+    "subject": "deps(deps): bump actions/create-github-app-token from 2 to 3",
+    "refs": ""
+  },
+  {
+    "sha": "616a27bdf642f4b50004c32741a84a4d08d60eb6",
+    "short": "616a27b",
+    "parents": "d19e096eaeb8392257e2eda0632a37d07c6b52b8",
+    "author": "xaos-bot",
+    "email": "262248812+xaos-bot@users.noreply.github.com",
+    "date": "2026-10-19T03:53:28Z",
+    "timestamp": 1792382008,
+    "subject": "chore: update git tree visualisation",
+    "refs": ""
+  },
   {
     "sha": "d19e096eaeb8392257e2eda0632a37d07c6b52b8",
     "short": "d19e096",
@@ -16,7 +962,7 @@
     "date": "2026-10-18T16:24:17Z",
     "timestamp": 1792340657,
     "subject": "Merge pull request #32 from XAOSTECH:dependabot/github_actions/signpath/github-action-submit-signing-request-3.0",
-    "refs": "HEAD -> main, origin/main"
+    "refs": ""
   },
   {
     "sha": "3c3280a381a091689053b738db02940c4547a946",
@@ -159,29 +1105,7 @@
     "date": "2026-10-15T07:49:48Z",
     "timestamp": 1792050588,
     "subject": "chore: humanise hard-wrapped comments and prose",
-    "refs": "origin/humanise/20261015-074948"
-  },
-  {
-    "sha": "bd950c1a6783e249be30699221cccb534d9aa71f",
-    "short": "bd950c1",
-    "parents": "d3b776a706337e31f6d2840110826bea5f6597ad",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "chore(dc-init): update workflows,actions",
-    "refs": "origin/tmp/preserve-20261013T232642Z"
-  },
-  {
-    "sha": "c4ce733805c45a3c6a41ada50d5afb73a426a7e4",
-    "short": "c4ce733",
-    "parents": "4ad520002b502d12df0ccb25418628ebb3a9707f",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "chore(dc-init): update workflows,actions",
-    "refs": "tag: backup/tmp/preserve-20261013T232642Z-pre-drop-20261014T000651Z"
+    "refs": ""
   },
   {
     "sha": "ba59c18fc43a35d8bcd8e29878ae9aa2e62364e5",
@@ -192,28 +1116,6 @@
     "date": "2026-10-14T01:26:43+02:00",
     "timestamp": 1791934003,
     "subject": "chore(dc-init): update workflows,actions",
-    "refs": ""
-  },
-  {
-    "sha": "d3b776a706337e31f6d2840110826bea5f6597ad",
-    "short": "d3b776a",
-    "parents": "1244bb0cefa2a3446aa0685e6b5c310d8c6448f5",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "4ad520002b502d12df0ccb25418628ebb3a9707f",
-    "short": "4ad5200",
-    "parents": "a1198a8aff5b810f0cc4dc1e0a118fcaf2a44fa1",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "chore: update git tree visualisation",
     "refs": ""
   },
   {
@@ -228,28 +1130,6 @@
     "refs": ""
   },
   {
-    "sha": "1244bb0cefa2a3446aa0685e6b5c310d8c6448f5",
-    "short": "1244bb0",
-    "parents": "7b602de1e81e8e87337e8bd6593748eaa64e9c43",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #25 from XAOSTECH/dependabot/github_actions/actions/cache-6",
-    "refs": ""
-  },
-  {
-    "sha": "a1198a8aff5b810f0cc4dc1e0a118fcaf2a44fa1",
-    "short": "a1198a8",
-    "parents": "a4cc49fe314ad2aba9d15fc6a00bc67620f76671",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #25 from XAOSTECH/dependabot/github_actions/actions/cache-6",
-    "refs": ""
-  },
-  {
     "sha": "23c35a718157e9d5d0634c0584cd9b42874c2359",
     "short": "23c35a7",
     "parents": "376274da9ba8cbd9aed1497307869fa86c152433",
@@ -258,28 +1138,6 @@
     "date": "2026-10-14T01:26:43+02:00",
     "timestamp": 1791934003,
     "subject": "Merge pull request #25 from XAOSTECH/dependabot/github_actions/actions/cache-6",
-    "refs": ""
-  },
-  {
-    "sha": "7b602de1e81e8e87337e8bd6593748eaa64e9c43",
-    "short": "7b602de",
-    "parents": "63f883db04f0195b6d2bb2d957a1015aa38f3cec",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump actions/cache from 5 to 6",
-    "refs": ""
-  },
-  {
-    "sha": "a4cc49fe314ad2aba9d15fc6a00bc67620f76671",
-    "short": "a4cc49f",
-    "parents": "b9b376a9ec1e06b76a412df2d095f9d67fa90b77",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump actions/cache from 5 to 6",
     "refs": ""
   },
   {
@@ -294,28 +1152,6 @@
     "refs": ""
   },
   {
-    "sha": "63f883db04f0195b6d2bb2d957a1015aa38f3cec",
-    "short": "63f883d",
-    "parents": "43046877177568b728319f2691ff7d123304a525",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #24 from XAOSTECH/dependabot/github_actions/actions/checkout-7",
-    "refs": ""
-  },
-  {
-    "sha": "b9b376a9ec1e06b76a412df2d095f9d67fa90b77",
-    "short": "b9b376a",
-    "parents": "b78733ba6d1bd38993b2bf41a5a1f74522c6c902",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #24 from XAOSTECH/dependabot/github_actions/actions/checkout-7",
-    "refs": ""
-  },
-  {
     "sha": "96d00c44735bfeda67a6dbe5a73ecc8e858ececf",
     "short": "96d00c4",
     "parents": "2ca9209d14dfbdec43565c3ed8d9065ada02e221",
@@ -324,28 +1160,6 @@
     "date": "2026-10-14T01:26:43+02:00",
     "timestamp": 1791934003,
     "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "43046877177568b728319f2691ff7d123304a525",
-    "short": "4304687",
-    "parents": "03233fa893d65b3ee7d2c183fa29f017a347099d",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump actions/checkout from 6 to 7",
-    "refs": ""
-  },
-  {
-    "sha": "b78733ba6d1bd38993b2bf41a5a1f74522c6c902",
-    "short": "b78733b",
-    "parents": "6c3b91e2e880d9629eeaf06592afbc13b0c261fc",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump actions/checkout from 6 to 7",
     "refs": ""
   },
   {
@@ -360,28 +1174,6 @@
     "refs": ""
   },
   {
-    "sha": "03233fa893d65b3ee7d2c183fa29f017a347099d",
-    "short": "03233fa",
-    "parents": "9298eaf755036f5fd0e661eb7e67c9607ee06f49",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #23 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control-379196e542149cc83181d41c9b173bc8eb197db8",
-    "refs": ""
-  },
-  {
-    "sha": "6c3b91e2e880d9629eeaf06592afbc13b0c261fc",
-    "short": "6c3b91e",
-    "parents": "31e5c48a4a9dc0993f7af73530f2434386e85644",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #23 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control-379196e542149cc83181d41c9b173bc8eb197db8",
-    "refs": ""
-  },
-  {
     "sha": "71ec4db76ee280a96998f02fbed2b58037a987b2",
     "short": "71ec4db",
     "parents": "4484ce3421f59ec38582bbbb2a1c30afd3e701ea",
@@ -390,28 +1182,6 @@
     "date": "2026-10-14T01:26:43+02:00",
     "timestamp": 1791934003,
     "subject": "deps(deps): bump actions/checkout from 6 to 7",
-    "refs": ""
-  },
-  {
-    "sha": "9298eaf755036f5fd0e661eb7e67c9607ee06f49",
-    "short": "9298eaf",
-    "parents": "e402e1cae47182f9cce3c919f91d97b180be616d",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
-    "refs": ""
-  },
-  {
-    "sha": "31e5c48a4a9dc0993f7af73530f2434386e85644",
-    "short": "31e5c48",
-    "parents": "20eeef6e7194dfa726cb606ab58c68a69ab1bbf8",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
     "refs": ""
   },
   {
@@ -426,28 +1196,6 @@
     "refs": ""
   },
   {
-    "sha": "e402e1cae47182f9cce3c919f91d97b180be616d",
-    "short": "e402e1c",
-    "parents": "0375621cf667743502e644738d3a25b0d28b0152",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #22 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control-9f305c1cb523dc7d832e58ac8af47c5ef5dba080",
-    "refs": ""
-  },
-  {
-    "sha": "20eeef6e7194dfa726cb606ab58c68a69ab1bbf8",
-    "short": "20eeef6",
-    "parents": "a64fc5a65a305266f91d8edb48e0002dc643e544",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #22 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control-9f305c1cb523dc7d832e58ac8af47c5ef5dba080",
-    "refs": ""
-  },
-  {
     "sha": "39301716e234fc021e86f40c6fcd5588ce97d3e4",
     "short": "3930171",
     "parents": "2b169784f3c1e816cf88f273a152f411d4244ca0",
@@ -456,28 +1204,6 @@
     "date": "2026-10-14T01:26:43+02:00",
     "timestamp": 1791934003,
     "subject": "Merge pull request #23 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control-379196e542149cc83181d41c9b173bc8eb197db8",
-    "refs": ""
-  },
-  {
-    "sha": "0375621cf667743502e644738d3a25b0d28b0152",
-    "short": "0375621",
-    "parents": "7ba536a65c0cc99289e8450286f20f34dd7f38cd",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
-    "refs": ""
-  },
-  {
-    "sha": "a64fc5a65a305266f91d8edb48e0002dc643e544",
-    "short": "a64fc5a",
-    "parents": "dea804f2194d98466e91f6704834db7f0bd78222",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
     "refs": ""
   },
   {
@@ -492,28 +1218,6 @@
     "refs": ""
   },
   {
-    "sha": "7ba536a65c0cc99289e8450286f20f34dd7f38cd",
-    "short": "7ba536a",
-    "parents": "57d95a3e085aa68dbd2e09dd50d127918e320ac7",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #21 from XAOSTECH:dependabot/github_actions/XAOSTECH/dev-control-99c3e9aab76604c6a046e205f1a8e0dcf53fe935",
-    "refs": ""
-  },
-  {
-    "sha": "dea804f2194d98466e91f6704834db7f0bd78222",
-    "short": "dea804f",
-    "parents": "5954c14bfa5f8c261d22b5f14af9df5de38c3ee9",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #21 from XAOSTECH:dependabot/github_actions/XAOSTECH/dev-control-99c3e9aab76604c6a046e205f1a8e0dcf53fe935",
-    "refs": ""
-  },
-  {
     "sha": "65c566e9310275dada27eb6dcf25fd2bfcb5c436",
     "short": "65c566e",
     "parents": "8e80e1969bc9781c5a2c9e08fce45781c4225d85",
@@ -522,28 +1226,6 @@
     "date": "2026-10-14T01:26:43+02:00",
     "timestamp": 1791934003,
     "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "57d95a3e085aa68dbd2e09dd50d127918e320ac7",
-    "short": "57d95a3",
-    "parents": "76a2d95048aa519e93c9639fcf84ce9a9c4d8cb0",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #20 from XAOSTECH:dependabot/github_actions/actions/github-script-9",
-    "refs": ""
-  },
-  {
-    "sha": "5954c14bfa5f8c261d22b5f14af9df5de38c3ee9",
-    "short": "5954c14",
-    "parents": "5e23562c0862c6739488fb39ce8e45de0ca47f45",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #20 from XAOSTECH:dependabot/github_actions/actions/github-script-9",
     "refs": ""
   },
   {
@@ -558,28 +1240,6 @@
     "refs": ""
   },
   {
-    "sha": "76a2d95048aa519e93c9639fcf84ce9a9c4d8cb0",
-    "short": "76a2d95",
-    "parents": "d1472a0af0790ac090bf7cf9954986b8056b394b",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
-    "refs": ""
-  },
-  {
-    "sha": "5e23562c0862c6739488fb39ce8e45de0ca47f45",
-    "short": "5e23562",
-    "parents": "57616fb3a3e477475c8b0422e6f91b89ec663314",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
-    "refs": ""
-  },
-  {
     "sha": "2c01e5ea436ef0174db8704ff55cc71e70979e66",
     "short": "2c01e5e",
     "parents": "088a23a11ffff49eb247f575844a39ecc8885108",
@@ -591,28 +1251,6 @@
     "refs": ""
   },
   {
-    "sha": "d1472a0af0790ac090bf7cf9954986b8056b394b",
-    "short": "d1472a0",
-    "parents": "354b411002b727424eb2f28aa40ed06216dad01a",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #19 from XAOSTECH/dependabot/github_actions/actions/upload-artifact-7",
-    "refs": ""
-  },
-  {
-    "sha": "57616fb3a3e477475c8b0422e6f91b89ec663314",
-    "short": "57616fb",
-    "parents": "012e18a25bea2f5ecc61a8731b02e6138add26ce",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "Merge pull request #19 from XAOSTECH/dependabot/github_actions/actions/upload-artifact-7",
-    "refs": ""
-  },
-  {
     "sha": "088a23a11ffff49eb247f575844a39ecc8885108",
     "short": "088a23a",
     "parents": "ee0f54b21d869392117a03e3bdfe94d327384054",
@@ -621,28 +1259,6 @@
     "date": "2026-10-14T01:26:43+02:00",
     "timestamp": 1791934003,
     "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "354b411002b727424eb2f28aa40ed06216dad01a",
-    "short": "354b411",
-    "parents": "f1971cfdba043fd05abe36a90ab0d8bf26ead71d",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump actions/github-script from 8 to 9",
-    "refs": ""
-  },
-  {
-    "sha": "012e18a25bea2f5ecc61a8731b02e6138add26ce",
-    "short": "012e18a",
-    "parents": "365e09affe02f574129eebf56e5f912d9fb073bd",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:43+02:00",
-    "timestamp": 1791934003,
-    "subject": "deps(deps): bump actions/github-script from 8 to 9",
     "refs": ""
   },
   {
@@ -701,28 +1317,6 @@
     "refs": ""
   },
   {
-    "sha": "f1971cfdba043fd05abe36a90ab0d8bf26ead71d",
-    "short": "f1971cf",
-    "parents": "16861cb84e03f4894d20845cbe3f1ed7857732fd",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump actions/upload-artifact from 4 to 7",
-    "refs": ""
-  },
-  {
-    "sha": "365e09affe02f574129eebf56e5f912d9fb073bd",
-    "short": "365e09a",
-    "parents": "071f048885a7993763b0dd7938169ea01776fd7a",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump actions/upload-artifact from 4 to 7",
-    "refs": ""
-  },
-  {
     "sha": "02807e5f7869111692825334e7471843a4850b6d",
     "short": "02807e5",
     "parents": "fb45b8505c923001cbdfa2c960cc934b11772150",
@@ -745,28 +1339,6 @@
     "refs": ""
   },
   {
-    "sha": "16861cb84e03f4894d20845cbe3f1ed7857732fd",
-    "short": "16861cb",
-    "parents": "0c1fbaa9cae3705d340b78aa7d23d57e5ed0c9a0",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #18 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control-36d58407ebfb4ea31439818a87634315a0cebcad",
-    "refs": ""
-  },
-  {
-    "sha": "071f048885a7993763b0dd7938169ea01776fd7a",
-    "short": "071f048",
-    "parents": "f05b07c58fd7d8c4cc63e5435d06841724fa6219",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #18 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control-36d58407ebfb4ea31439818a87634315a0cebcad",
-    "refs": ""
-  },
-  {
     "sha": "fb45b8505c923001cbdfa2c960cc934b11772150",
     "short": "fb45b85",
     "parents": "30ec4a93612d82b985b90f9439d44bfc9cc43953 ed78ccd4f934b732d7f03de1e836a83d6930170f",
@@ -775,28 +1347,6 @@
     "date": "2026-10-14T01:26:42+02:00",
     "timestamp": 1791934002,
     "subject": "Merge pull request #18 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control-36d58407ebfb4ea31439818a87634315a0cebcad",
-    "refs": ""
-  },
-  {
-    "sha": "0c1fbaa9cae3705d340b78aa7d23d57e5ed0c9a0",
-    "short": "0c1fbaa",
-    "parents": "7291c14b4c46cbfa6c2de755253d180c9393ccfb",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #17 from XAOSTECH/dependabot/github_actions/actions/github-script-8",
-    "refs": ""
-  },
-  {
-    "sha": "f05b07c58fd7d8c4cc63e5435d06841724fa6219",
-    "short": "f05b07c",
-    "parents": "85d80d479be1b24c7fa1c6485f0e0cc32f953c21",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #17 from XAOSTECH/dependabot/github_actions/actions/github-script-8",
     "refs": ""
   },
   {
@@ -814,28 +1364,6 @@
     "sha": "ed78ccd4f934b732d7f03de1e836a83d6930170f",
     "short": "ed78ccd",
     "parents": "8189110389ba7e45f2a4787dfdfb8029b7be08a7",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
-    "refs": ""
-  },
-  {
-    "sha": "7291c14b4c46cbfa6c2de755253d180c9393ccfb",
-    "short": "7291c14",
-    "parents": "078c3f0a88a4e26a2691d448162fd551e4b27343",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
-    "refs": ""
-  },
-  {
-    "sha": "85d80d479be1b24c7fa1c6485f0e0cc32f953c21",
-    "short": "85d80d4",
-    "parents": "cdcf49a76545d7a88ad584004aaa5787e15dda5a",
     "author": "xaoscience",
     "email": "69734795+xaoscience@users.noreply.github.com",
     "date": "2026-10-14T01:26:42+02:00",
@@ -866,28 +1394,6 @@
     "refs": ""
   },
   {
-    "sha": "078c3f0a88a4e26a2691d448162fd551e4b27343",
-    "short": "078c3f0",
-    "parents": "fddbbf233af10489138b05610924c2e0fb8ff113",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #16 from XAOSTECH/anglicise/20260401-020811",
-    "refs": ""
-  },
-  {
-    "sha": "cdcf49a76545d7a88ad584004aaa5787e15dda5a",
-    "short": "cdcf49a",
-    "parents": "f56116dcdb283cc00909b9bd4dc793f4537e6b95",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #16 from XAOSTECH/anglicise/20260401-020811",
-    "refs": ""
-  },
-  {
     "sha": "eab206b5bbb941ab39bef52ce3f302b275880fdb",
     "short": "eab206b",
     "parents": "9a24b8020414dc9c7c29c8e8c725e22bbbc402a2",
@@ -910,28 +1416,6 @@
     "refs": ""
   },
   {
-    "sha": "fddbbf233af10489138b05610924c2e0fb8ff113",
-    "short": "fddbbf2",
-    "parents": "44924997cd026865e6b266efbdda62471116fdaa",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump actions/github-script from 6 to 8",
-    "refs": ""
-  },
-  {
-    "sha": "f56116dcdb283cc00909b9bd4dc793f4537e6b95",
-    "short": "f56116d",
-    "parents": "0fe4b4ac339e856298dd4d2c705cc3009cd5070e",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump actions/github-script from 6 to 8",
-    "refs": ""
-  },
-  {
     "sha": "9a24b8020414dc9c7c29c8e8c725e22bbbc402a2",
     "short": "9a24b80",
     "parents": "72f4eb685fb30c30f26a2d2b7bdc6957db560ec3 7bcdcd5ac144f7a254671e4b0c9314c58d8e234f",
@@ -940,28 +1424,6 @@
     "date": "2026-10-14T01:26:42+02:00",
     "timestamp": 1791934002,
     "subject": "Merge pull request #14 from XAOSTECH/dependabot/github_actions/actions/create-github-app-token-3",
-    "refs": ""
-  },
-  {
-    "sha": "44924997cd026865e6b266efbdda62471116fdaa",
-    "short": "4492499",
-    "parents": "afbbf010b0273fa89678953cc654333ee1e932d9",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "chore: convert American spellings to British English",
-    "refs": ""
-  },
-  {
-    "sha": "0fe4b4ac339e856298dd4d2c705cc3009cd5070e",
-    "short": "0fe4b4a",
-    "parents": "91b7cdd8584f5dced1b111b20438aafac3ba791c",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "chore: convert American spellings to British English",
     "refs": ""
   },
   {
@@ -987,28 +1449,6 @@
     "refs": ""
   },
   {
-    "sha": "afbbf010b0273fa89678953cc654333ee1e932d9",
-    "short": "afbbf01",
-    "parents": "893adb96f8130c5dc7c3bcd563a4497db6f223fc",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #14 from XAOSTECH/dependabot/github_actions/actions/create-github-app-token-3",
-    "refs": ""
-  },
-  {
-    "sha": "91b7cdd8584f5dced1b111b20438aafac3ba791c",
-    "short": "91b7cdd",
-    "parents": "b511f8c224e3e82070d277e5e73c976d87b5f6a2",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #14 from XAOSTECH/dependabot/github_actions/actions/create-github-app-token-3",
-    "refs": ""
-  },
-  {
     "sha": "f111ca817ddea65cb9ee8eeb7fa2bdfbfd98e815",
     "short": "f111ca8",
     "parents": "f56c9d3dcbfc97f88bc2175f97a35840fb224d2d",
@@ -1020,28 +1460,6 @@
     "refs": ""
   },
   {
-    "sha": "893adb96f8130c5dc7c3bcd563a4497db6f223fc",
-    "short": "893adb9",
-    "parents": "7190d686a81afb983bacefaeacb6432fbfdaf244",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "chore(dc-init): load workflows,actions",
-    "refs": ""
-  },
-  {
-    "sha": "b511f8c224e3e82070d277e5e73c976d87b5f6a2",
-    "short": "b511f8c",
-    "parents": "ff214da8bd17e0b177e3e2bc4e554d904fb6e6e2",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "chore(dc-init): load workflows,actions",
-    "refs": ""
-  },
-  {
     "sha": "f56c9d3dcbfc97f88bc2175f97a35840fb224d2d",
     "short": "f56c9d3",
     "parents": "b177fd26f39af15088948ed72c9cfc86b779b3e2 7b64a011ee114380930a5de0153e5152da431380",
@@ -1050,28 +1468,6 @@
     "date": "2026-10-14T01:26:42+02:00",
     "timestamp": 1791934002,
     "subject": "Merge pull request #13 from XAOSTECH/dependabot/github_actions/actions/upload-artifact-7",
-    "refs": ""
-  },
-  {
-    "sha": "7190d686a81afb983bacefaeacb6432fbfdaf244",
-    "short": "7190d68",
-    "parents": "3cbb4149120a31d4788602772c0f7688f2a2b3c6",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump actions/create-github-app-token from 2 to 3",
-    "refs": ""
-  },
-  {
-    "sha": "ff214da8bd17e0b177e3e2bc4e554d904fb6e6e2",
-    "short": "ff214da",
-    "parents": "a58c4be92a3d9a8133247a6fda3fa1c8100dfdc2",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump actions/create-github-app-token from 2 to 3",
     "refs": ""
   },
   {
@@ -1097,28 +1493,6 @@
     "refs": ""
   },
   {
-    "sha": "3cbb4149120a31d4788602772c0f7688f2a2b3c6",
-    "short": "3cbb414",
-    "parents": "c0f885735624041a8469012e7f0a7860bf94f38a",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #13 from XAOSTECH/dependabot/github_actions/actions/upload-artifact-7",
-    "refs": ""
-  },
-  {
-    "sha": "a58c4be92a3d9a8133247a6fda3fa1c8100dfdc2",
-    "short": "a58c4be",
-    "parents": "861f3c00dcbba5330260b5d52a4100d8a2277bea",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #13 from XAOSTECH/dependabot/github_actions/actions/upload-artifact-7",
-    "refs": ""
-  },
-  {
     "sha": "c0e99e4ea568f50385acc5c53893c9137e2a52be",
     "short": "c0e99e4",
     "parents": "7b733c8a1b7be5790feb15ba343ad81fc1290aab",
@@ -1141,28 +1515,6 @@
     "refs": ""
   },
   {
-    "sha": "c0f885735624041a8469012e7f0a7860bf94f38a",
-    "short": "c0f8857",
-    "parents": "6218d8fb04acf01f6bc6bec5617d50b7aab84d20",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #11 from XAOSTECH/dependabot/github_actions/actions/create-github-app-token-3",
-    "refs": ""
-  },
-  {
-    "sha": "861f3c00dcbba5330260b5d52a4100d8a2277bea",
-    "short": "861f3c0",
-    "parents": "aa58e10603eba7137c7ef624627a21e71034a393",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "Merge pull request #11 from XAOSTECH/dependabot/github_actions/actions/create-github-app-token-3",
-    "refs": ""
-  },
-  {
     "sha": "7b733c8a1b7be5790feb15ba343ad81fc1290aab",
     "short": "7b733c8",
     "parents": "0b1a39626f967fecf18d351ddf21013bbcfc89cc",
@@ -1174,28 +1526,6 @@
     "refs": ""
   },
   {
-    "sha": "6218d8fb04acf01f6bc6bec5617d50b7aab84d20",
-    "short": "6218d8f",
-    "parents": "35800d547d1e06034ccac98bd4ca93d3052e6977",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump actions/upload-artifact from 4 to 7",
-    "refs": ""
-  },
-  {
-    "sha": "aa58e10603eba7137c7ef624627a21e71034a393",
-    "short": "aa58e10",
-    "parents": "82295437a3965c588fd956b4fc337292060a08e1",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump actions/upload-artifact from 4 to 7",
-    "refs": ""
-  },
-  {
     "sha": "0b1a39626f967fecf18d351ddf21013bbcfc89cc",
     "short": "0b1a396",
     "parents": "49b4cec2a9838d07bc0b04e8a6a51360a58a4527",
@@ -1203,501 +1533,6 @@
     "email": "69734795+xaoscience@users.noreply.github.com",
     "date": "2026-10-14T01:26:42+02:00",
     "timestamp": 1791934002,
-    "subject": "chore(devcontainer): simplify Dockerfile.cuda to minimal CUDA+R base and MIRROR build-arg",
-    "refs": ""
-  },
-  {
-    "sha": "35800d547d1e06034ccac98bd4ca93d3052e6977",
-    "short": "35800d5",
-    "parents": "6cdace754f290a3f879738a5f0618a25d56d53b7",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "chore(dc-init+contain): update workflows + actions + container config",
-    "refs": ""
-  },
-  {
-    "sha": "82295437a3965c588fd956b4fc337292060a08e1",
-    "short": "8229543",
-    "parents": "7d876083ff4dc5e8946836084a313893d3d369c9",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "chore(dc-init+contain): update workflows + actions + container config",
-    "refs": ""
-  },
-  {
-    "sha": "6cdace754f290a3f879738a5f0618a25d56d53b7",
-    "short": "6cdace7",
-    "parents": "1b9997be1b7f3da31a57392ef11595959e691155",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump actions/create-github-app-token from 2 to 3",
-    "refs": ""
-  },
-  {
-    "sha": "7d876083ff4dc5e8946836084a313893d3d369c9",
-    "short": "7d87608",
-    "parents": "1b9997be1b7f3da31a57392ef11595959e691155",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "deps(deps): bump actions/create-github-app-token from 2 to 3",
-    "refs": ""
-  },
-  {
-    "sha": "1b9997be1b7f3da31a57392ef11595959e691155",
-    "short": "1b9997b",
-    "parents": "90a37c64ced8cc538f08ee46f379905570fb62fc",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "chore(devcontainer): guard python installs in post-create.sh (SKIP_PYTHON=1 to skip)",
-    "refs": ""
-  },
-  {
-    "sha": "90a37c64ced8cc538f08ee46f379905570fb62fc",
-    "short": "90a37c6",
-    "parents": "49b4cec2a9838d07bc0b04e8a6a51360a58a4527",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T01:26:42+02:00",
-    "timestamp": 1791934002,
-    "subject": "chore(devcontainer): simplify Dockerfile.cuda to minimal CUDA+R base and MIRROR build-arg",
-    "refs": ""
-  },
-  {
-    "sha": "805c3174ccba4cfdc97e2cd57a4fb748d5baa2ce",
-    "short": "805c317",
-    "parents": "b96f9ae9c52fb6e332bf4b8fb039f342b6f75db7",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-10-14T00:02:32+02:00",
-    "timestamp": 1791928952,
-    "subject": "chore(dc-init): update workflows,actions",
-    "refs": "tag: backup/main-pre-override-20261013T232653Z, tag: backup/main-pre-drop-20261013T232638Z"
-  },
-  {
-    "sha": "b96f9ae9c52fb6e332bf4b8fb039f342b6f75db7",
-    "short": "b96f9ae",
-    "parents": "8d88b8e5d781f94aba18b0c0151f172e3b07bd3d",
-    "author": "xaos-bot",
-    "email": "262248812+xaos-bot@users.noreply.github.com",
-    "date": "2026-06-29T04:17:00Z",
-    "timestamp": 1782706620,
-    "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "8d88b8e5d781f94aba18b0c0151f172e3b07bd3d",
-    "short": "8d88b8e",
-    "parents": "40360db8484cdb242284bd6227939f4720b9841b",
-    "author": "github-actions[bot]",
-    "email": "41898282+github-actions[bot]@users.noreply.github.com",
-    "date": "2026-06-28T16:22:32Z",
-    "timestamp": 1782663752,
-    "subject": "Merge pull request #25 from XAOSTECH/dependabot/github_actions/actions/cache-6",
-    "refs": ""
-  },
-  {
-    "sha": "40360db8484cdb242284bd6227939f4720b9841b",
-    "short": "40360db",
-    "parents": "f16660860ea8b294f551c732d988daf22a8d69e8",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-06-28T16:22:14Z",
-    "timestamp": 1782663734,
-    "subject": "deps(deps): bump actions/cache from 5 to 6",
-    "refs": ""
-  },
-  {
-    "sha": "f16660860ea8b294f551c732d988daf22a8d69e8",
-    "short": "f166608",
-    "parents": "6e9cb17d4a057d76bde0c9c74c0fa6eda809555c",
-    "author": "xaos-bot",
-    "email": "262248812+xaos-bot@users.noreply.github.com",
-    "date": "2026-06-22T04:49:01Z",
-    "timestamp": 1782103741,
-    "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "6e9cb17d4a057d76bde0c9c74c0fa6eda809555c",
-    "short": "6e9cb17",
-    "parents": "e6b904e228abdf047d464fa265fa090c76ec36b8",
-    "author": "github-actions[bot]",
-    "email": "41898282+github-actions[bot]@users.noreply.github.com",
-    "date": "2026-06-21T16:22:32Z",
-    "timestamp": 1782058952,
-    "subject": "Merge pull request #24 from XAOSTECH/dependabot/github_actions/actions/checkout-7",
-    "refs": ""
-  },
-  {
-    "sha": "e6b904e228abdf047d464fa265fa090c76ec36b8",
-    "short": "e6b904e",
-    "parents": "cc541b5c497bfc134095b7bfa024ed6549ce8f77",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-06-21T16:22:16Z",
-    "timestamp": 1782058936,
-    "subject": "deps(deps): bump actions/checkout from 6 to 7",
-    "refs": ""
-  },
-  {
-    "sha": "cc541b5c497bfc134095b7bfa024ed6549ce8f77",
-    "short": "cc541b5",
-    "parents": "dae1eaaa667521e1abdbd2b94e7c11bcad515ab0",
-    "author": "xaos-bot",
-    "email": "262248812+xaos-bot@users.noreply.github.com",
-    "date": "2026-05-04T03:35:18Z",
-    "timestamp": 1777865718,
-    "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "dae1eaaa667521e1abdbd2b94e7c11bcad515ab0",
-    "short": "dae1eaa",
-    "parents": "7b57764f9ebd926e721870cf25ca201bae2e5be8",
-    "author": "github-actions[bot]",
-    "email": "41898282+github-actions[bot]@users.noreply.github.com",
-    "date": "2026-05-03T16:22:52Z",
-    "timestamp": 1777825372,
-    "subject": "Merge pull request #23 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control-379196e542149cc83181d41c9b173bc8eb197db8",
-    "refs": ""
-  },
-  {
-    "sha": "7b57764f9ebd926e721870cf25ca201bae2e5be8",
-    "short": "7b57764",
-    "parents": "421604b9399b3872993cba0e3b197d371c78e7f6",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-05-03T16:22:35Z",
-    "timestamp": 1777825355,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
-    "refs": ""
-  },
-  {
-    "sha": "421604b9399b3872993cba0e3b197d371c78e7f6",
-    "short": "421604b",
-    "parents": "f629e270b3bea2c9b90c4ebc02385e307e38d0f9",
-    "author": "xaos-bot",
-    "email": "262248812+xaos-bot@users.noreply.github.com",
-    "date": "2026-04-27T03:29:28Z",
-    "timestamp": 1777260568,
-    "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "f629e270b3bea2c9b90c4ebc02385e307e38d0f9",
-    "short": "f629e27",
-    "parents": "f44b1d003a27a5e70ab7599b39f90fda3bea4bc6",
-    "author": "github-actions[bot]",
-    "email": "41898282+github-actions[bot]@users.noreply.github.com",
-    "date": "2026-04-26T16:22:46Z",
-    "timestamp": 1777220566,
-    "subject": "Merge pull request #22 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control-9f305c1cb523dc7d832e58ac8af47c5ef5dba080",
-    "refs": ""
-  },
-  {
-    "sha": "f44b1d003a27a5e70ab7599b39f90fda3bea4bc6",
-    "short": "f44b1d0",
-    "parents": "ec763fd19e5e302ca54528636904f75e1e972b12",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-04-26T16:22:29Z",
-    "timestamp": 1777220549,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
-    "refs": ""
-  },
-  {
-    "sha": "ec763fd19e5e302ca54528636904f75e1e972b12",
-    "short": "ec763fd",
-    "parents": "5be354a87c30fcbe55186626407dc986a97b3bef",
-    "author": "xaos-bot",
-    "email": "262248812+xaos-bot@users.noreply.github.com",
-    "date": "2026-04-13T03:21:18Z",
-    "timestamp": 1776050478,
-    "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "5be354a87c30fcbe55186626407dc986a97b3bef",
-    "short": "5be354a",
-    "parents": "4da0166adc222e0f4d15960dfcf4c6582ae81dc2 6b8c9df88d8353589216b6ad752e42dc074a12f6",
-    "author": "xaostech[bot]",
-    "email": "260314499+xaostech[bot]@users.noreply.github.com",
-    "date": "2026-04-12T16:23:05Z",
-    "timestamp": 1776010985,
-    "subject": "Merge pull request #21 from XAOSTECH:dependabot/github_actions/XAOSTECH/dev-control-99c3e9aab76604c6a046e205f1a8e0dcf53fe935",
-    "refs": ""
-  },
-  {
-    "sha": "4da0166adc222e0f4d15960dfcf4c6582ae81dc2",
-    "short": "4da0166",
-    "parents": "c6d8f08773262a2178a7fde7b9eb0bcdce053961 18c7254143e2e7862708c2ce498ddb08b98daad4",
-    "author": "xaostech[bot]",
-    "email": "260314499+xaostech[bot]@users.noreply.github.com",
-    "date": "2026-04-12T16:22:57Z",
-    "timestamp": 1776010977,
-    "subject": "Merge pull request #20 from XAOSTECH:dependabot/github_actions/actions/github-script-9",
-    "refs": ""
-  },
-  {
-    "sha": "c6d8f08773262a2178a7fde7b9eb0bcdce053961",
-    "short": "c6d8f08",
-    "parents": "495ff445d1a9e8f7c9bde75d1e3028f36a0f2b95 a6d15f255c7b112c5cb91ea34bc2eed3b96606d8",
-    "author": "github-actions[bot]",
-    "email": "41898282+github-actions[bot]@users.noreply.github.com",
-    "date": "2026-04-12T16:22:41Z",
-    "timestamp": 1776010961,
-    "subject": "Merge pull request #19 from XAOSTECH/dependabot/github_actions/actions/upload-artifact-7",
-    "refs": ""
-  },
-  {
-    "sha": "6b8c9df88d8353589216b6ad752e42dc074a12f6",
-    "short": "6b8c9df",
-    "parents": "495ff445d1a9e8f7c9bde75d1e3028f36a0f2b95",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-04-12T16:22:39Z",
-    "timestamp": 1776010959,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
-    "refs": ""
-  },
-  {
-    "sha": "18c7254143e2e7862708c2ce498ddb08b98daad4",
-    "short": "18c7254",
-    "parents": "495ff445d1a9e8f7c9bde75d1e3028f36a0f2b95",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-04-12T16:22:30Z",
-    "timestamp": 1776010950,
-    "subject": "deps(deps): bump actions/github-script from 8 to 9",
-    "refs": ""
-  },
-  {
-    "sha": "a6d15f255c7b112c5cb91ea34bc2eed3b96606d8",
-    "short": "a6d15f2",
-    "parents": "495ff445d1a9e8f7c9bde75d1e3028f36a0f2b95",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-04-12T16:22:25Z",
-    "timestamp": 1776010945,
-    "subject": "deps(deps): bump actions/upload-artifact from 4 to 7",
-    "refs": ""
-  },
-  {
-    "sha": "495ff445d1a9e8f7c9bde75d1e3028f36a0f2b95",
-    "short": "495ff44",
-    "parents": "6768ca57034a667f671c6df43870708297c64d71",
-    "author": "xaos-bot",
-    "email": "262248812+xaos-bot@users.noreply.github.com",
-    "date": "2026-04-06T02:51:57Z",
-    "timestamp": 1775443917,
-    "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "6768ca57034a667f671c6df43870708297c64d71",
-    "short": "6768ca5",
-    "parents": "ab99e5c835305ece7202326d80ac784bf202d5a3 105cc7beadb2a890464088f665e5e45d92e1fe4e",
-    "author": "github-actions[bot]",
-    "email": "41898282+github-actions[bot]@users.noreply.github.com",
-    "date": "2026-04-05T16:23:02Z",
-    "timestamp": 1775406182,
-    "subject": "Merge pull request #18 from XAOSTECH/dependabot/github_actions/XAOSTECH/dev-control-36d58407ebfb4ea31439818a87634315a0cebcad",
-    "refs": ""
-  },
-  {
-    "sha": "ab99e5c835305ece7202326d80ac784bf202d5a3",
-    "short": "ab99e5c",
-    "parents": "a4da0d1876a8d8c42b1d01bcae4d5f3532a8497f d369dd8db6f604b87bf23433dba35d2415a3264c",
-    "author": "github-actions[bot]",
-    "email": "41898282+github-actions[bot]@users.noreply.github.com",
-    "date": "2026-04-05T16:22:48Z",
-    "timestamp": 1775406168,
-    "subject": "Merge pull request #17 from XAOSTECH/dependabot/github_actions/actions/github-script-8",
-    "refs": ""
-  },
-  {
-    "sha": "105cc7beadb2a890464088f665e5e45d92e1fe4e",
-    "short": "105cc7b",
-    "parents": "a4da0d1876a8d8c42b1d01bcae4d5f3532a8497f",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-04-05T16:22:44Z",
-    "timestamp": 1775406164,
-    "subject": "deps(deps): bump XAOSTECH/dev-control",
-    "refs": ""
-  },
-  {
-    "sha": "d369dd8db6f604b87bf23433dba35d2415a3264c",
-    "short": "d369dd8",
-    "parents": "a4da0d1876a8d8c42b1d01bcae4d5f3532a8497f",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-04-05T16:22:30Z",
-    "timestamp": 1775406150,
-    "subject": "deps(deps): bump actions/github-script from 6 to 8",
-    "refs": ""
-  },
-  {
-    "sha": "a4da0d1876a8d8c42b1d01bcae4d5f3532a8497f",
-    "short": "a4da0d1",
-    "parents": "07fea1371aa328c6f38baeac55003c05463f8e19 1c0269caea0f105f8944b753b01d567b0411a062",
-    "author": "github-actions[bot]",
-    "email": "41898282+github-actions[bot]@users.noreply.github.com",
-    "date": "2026-04-01T02:08:28Z",
-    "timestamp": 1775009308,
-    "subject": "Merge pull request #16 from XAOSTECH/anglicise/20260401-020811",
-    "refs": ""
-  },
-  {
-    "sha": "1c0269caea0f105f8944b753b01d567b0411a062",
-    "short": "1c0269c",
-    "parents": "07fea1371aa328c6f38baeac55003c05463f8e19",
-    "author": "xaos-bot",
-    "email": "262248812+xaos-bot@users.noreply.github.com",
-    "date": "2026-04-01T02:08:11Z",
-    "timestamp": 1775009291,
-    "subject": "chore: convert American spellings to British English",
-    "refs": ""
-  },
-  {
-    "sha": "07fea1371aa328c6f38baeac55003c05463f8e19",
-    "short": "07fea13",
-    "parents": "a2fa42864970e7c47db732296d293b922dba3d65",
-    "author": "xaos-bot",
-    "email": "262248812+xaos-bot@users.noreply.github.com",
-    "date": "2026-03-30T02:51:09Z",
-    "timestamp": 1774839069,
-    "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "a2fa42864970e7c47db732296d293b922dba3d65",
-    "short": "a2fa428",
-    "parents": "47b418a959170329266ae20ea1c55f77c2b107ff 76e9b72fe594a3b52e68c084a3599f8bad91bd20",
-    "author": "github-actions[bot]",
-    "email": "41898282+github-actions[bot]@users.noreply.github.com",
-    "date": "2026-03-29T16:22:46Z",
-    "timestamp": 1774801366,
-    "subject": "Merge pull request #14 from XAOSTECH/dependabot/github_actions/actions/create-github-app-token-3",
-    "refs": ""
-  },
-  {
-    "sha": "76e9b72fe594a3b52e68c084a3599f8bad91bd20",
-    "short": "76e9b72",
-    "parents": "47b418a959170329266ae20ea1c55f77c2b107ff",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-03-29T16:22:30Z",
-    "timestamp": 1774801350,
-    "subject": "deps(deps): bump actions/create-github-app-token from 2 to 3",
-    "refs": ""
-  },
-  {
-    "sha": "47b418a959170329266ae20ea1c55f77c2b107ff",
-    "short": "47b418a",
-    "parents": "8fa06ba74d2447d9806a442b6a7745e06b16e495",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-03-23T17:54:19+01:00",
-    "timestamp": 1774284859,
-    "subject": "chore(dc-init): load workflows,actions",
-    "refs": ""
-  },
-  {
-    "sha": "8fa06ba74d2447d9806a442b6a7745e06b16e495",
-    "short": "8fa06ba",
-    "parents": "980f73be9d4bdbeb8397f82aeaf29d475613d9b9",
-    "author": "xaos-bot",
-    "email": "262248812+xaos-bot@users.noreply.github.com",
-    "date": "2026-03-23T02:38:33Z",
-    "timestamp": 1774233513,
-    "subject": "chore: update git tree visualisation",
-    "refs": ""
-  },
-  {
-    "sha": "980f73be9d4bdbeb8397f82aeaf29d475613d9b9",
-    "short": "980f73b",
-    "parents": "3eb93ade732d44b385df2f83e032c699518eb172 07aa05ac697365c7f98366637f169dbb2e31a215",
-    "author": "github-actions[bot]",
-    "email": "41898282+github-actions[bot]@users.noreply.github.com",
-    "date": "2026-03-22T16:23:10Z",
-    "timestamp": 1774196590,
-    "subject": "Merge pull request #13 from XAOSTECH/dependabot/github_actions/actions/upload-artifact-7",
-    "refs": ""
-  },
-  {
-    "sha": "07aa05ac697365c7f98366637f169dbb2e31a215",
-    "short": "07aa05a",
-    "parents": "a90053bc425779089548fff41b9a9b53cea60108",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-03-22T16:22:55Z",
-    "timestamp": 1774196575,
-    "subject": "deps(deps): bump actions/upload-artifact from 4 to 7",
-    "refs": ""
-  },
-  {
-    "sha": "3eb93ade732d44b385df2f83e032c699518eb172",
-    "short": "3eb93ad",
-    "parents": "a90053bc425779089548fff41b9a9b53cea60108 ef2f3e6ed5f2c51dd7c15e7f307a6af76ac51df0",
-    "author": "github-actions[bot]",
-    "email": "41898282+github-actions[bot]@users.noreply.github.com",
-    "date": "2026-03-22T16:22:46Z",
-    "timestamp": 1774196566,
-    "subject": "Merge pull request #11 from XAOSTECH/dependabot/github_actions/actions/create-github-app-token-3",
-    "refs": ""
-  },
-  {
-    "sha": "ef2f3e6ed5f2c51dd7c15e7f307a6af76ac51df0",
-    "short": "ef2f3e6",
-    "parents": "a90053bc425779089548fff41b9a9b53cea60108",
-    "author": "dependabot[bot]",
-    "email": "49699333+dependabot[bot]@users.noreply.github.com",
-    "date": "2026-03-22T16:22:29Z",
-    "timestamp": 1774196549,
-    "subject": "deps(deps): bump actions/create-github-app-token from 2 to 3",
-    "refs": ""
-  },
-  {
-    "sha": "a90053bc425779089548fff41b9a9b53cea60108",
-    "short": "a90053b",
-    "parents": "3f03000930502f41e4c17884fa1f745c1257fb01",
-    "author": "xaoscience",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2026-03-17T04:06:42+01:00",
-    "timestamp": 1773716802,
-    "subject": "chore(dc-init+contain): update workflows + actions + container config",
-    "refs": ""
-  },
-  {
-    "sha": "3f03000930502f41e4c17884fa1f745c1257fb01",
-    "short": "3f03000",
-    "parents": "5311755710e5d9f9ee2499631f4d7d92947b60b1",
-    "author": "χαος",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2025-12-23T00:20:26+01:00",
-    "timestamp": 1766445626,
-    "subject": "chore(devcontainer): guard python installs in post-create.sh (SKIP_PYTHON=1 to skip)",
-    "refs": ""
-  },
-  {
-    "sha": "5311755710e5d9f9ee2499631f4d7d92947b60b1",
-    "short": "5311755",
-    "parents": "49b4cec2a9838d07bc0b04e8a6a51360a58a4527",
-    "author": "χαος",
-    "email": "69734795+xaoscience@users.noreply.github.com",
-    "date": "2025-12-23T00:20:18+01:00",
-    "timestamp": 1766445618,
     "subject": "chore(devcontainer): simplify Dockerfile.cuda to minimal CUDA+R base and MIRROR build-arg",
     "refs": ""
   },
@@ -3012,11 +2847,29 @@
   }
 ],
   "branches": [
-  {"name":"d19e096eaeb8392257e2eda0632a37d07c6b52b8 Merge pull request #32 from XAOSTECH:dependabot/github_actions/signpath/github-action-submit-signing-request-3.0","sha":"*","current":false,"merged":false}
+  {"name":"c88c74003bf9b4250a27ae0cad5ca79fb0496c2a chore(dc-init): load workflows,actions","sha":"*","current":false,"merged":false}
 ],
   "tags": [
-  {"name":"backup/main-pre-drop-20261013T232638Z","sha":"805c3174ccba4cfdc97e2cd57a4fb748d5baa2ce"},
-  {"name":"backup/main-pre-override-20261013T232653Z","sha":"805c3174ccba4cfdc97e2cd57a4fb748d5baa2ce"},
-  {"name":"backup/tmp/preserve-20261013T232642Z-pre-drop-20261014T000651Z","sha":"c4ce733805c45a3c6a41ada50d5afb73a426a7e4"}
+  {"name":"backup/main-pre-restore-20261211T181621Z","sha":"6a479af226698f68ba2661af1c555bae4c15ef21"},
+  {"name":"backup/main-pre-restore-20261211T191111Z","sha":"ecc725ee3ddb4b5aa383bf806e01502b844a6d30"},
+  {"name":"backup/main-pre-restore-20261211T193003Z","sha":"f0609d074ca75e965a53f2df2697ab46f4fbf0cd"},
+  {"name":"backup/main-pre-restore-20261211T194146Z","sha":"13e8f38c9daf46d6300600b3ff5b0ca3380953a9"},
+  {"name":"backup/main-pre-restore-20261211T195257Z","sha":"f3242a570836c14593f41260d27256771dd13de9"},
+  {"name":"backup/main-pre-restore-20261211T195451Z","sha":"b9dc35c6aa2ee09d68669cae7deba20b1bdb5f17"},
+  {"name":"backup/main-pre-restore-20261211T195612Z","sha":"00173ec50344cd6803b173ce8f0fabce70375000"},
+  {"name":"backup/main-pre-sign-20261211T155924Z","sha":"520026b6cf31b59f613e3e26f55710116f794e5c"},
+  {"name":"backup/main-pre-sign-20261211T162044Z","sha":"579ade49e5ad9ab6b165dd834690f12fc816ab83"},
+  {"name":"backup/main-pre-sign-20261211T174716Z","sha":"cd1ccc508598495c8e31f81e633dc32bd0b6e197"},
+  {"name":"backup/main-pre-sign-20261211T174943Z","sha":"94804eefbec09e8bdb2282381cafc36d39001378"},
+  {"name":"backup/main-pre-sign-20261211T181741Z","sha":"94804eefbec09e8bdb2282381cafc36d39001378"},
+  {"name":"backup/main-pre-sign-20261211T181944Z","sha":"a1a8f400cdd63a2fb063994bc3c06bb62c647ae8"},
+  {"name":"backup/main-pre-sign-20261211T183317Z","sha":"bb5c40d26a2d8e1e7e8ff3eb024ee559382599da"},
+  {"name":"backup/main-pre-sign-20261211T185408Z","sha":"bb5c40d26a2d8e1e7e8ff3eb024ee559382599da"},
+  {"name":"backup/main-pre-sign-20261211T190636Z","sha":"0590004a0f0a7aeeed80596b7d49891880a20e30"},
+  {"name":"backup/main-pre-sign-20261211T191235Z","sha":"94804eefbec09e8bdb2282381cafc36d39001378"},
+  {"name":"backup/main-pre-sign-20261211T192035Z","sha":"1d2cd63fb5d4b41adad9798e168bf8d44d8cd945"},
+  {"name":"backup/main-pre-sign-20261211T193112Z","sha":"94804eefbec09e8bdb2282381cafc36d39001378"},
+  {"name":"backup/main-pre-sign-20261211T194259Z","sha":"94804eefbec09e8bdb2282381cafc36d39001378"},
+  {"name":"backup/main-pre-sign-20261211T195716Z","sha":"94804eefbec09e8bdb2282381cafc36d39001378"}
 ]
 }
